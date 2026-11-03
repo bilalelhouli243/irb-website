@@ -71,7 +71,7 @@ function Nav() {
 function Hero() {
   return (
     <section id="top" className="relative min-h-[100dvh] overflow-hidden bg-secondary text-secondary-foreground">
-      <img src={img("hero.jpg")} alt="Posi-track bobcat with a loaded bucket on a backyard job, tipper truck behind" className="absolute inset-0 h-full w-full object-cover opacity-60" />
+      <img src={img("hero-machinery.jpg")} alt="White posi-track bobcat and tipper truck on a tidy gravel worksite" className="absolute inset-0 h-full w-full object-cover opacity-60" />
       <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/50 to-secondary/30" />
       <div className="relative mx-auto flex min-h-[100dvh] max-w-7xl flex-col justify-end px-5 pb-16 pt-32">
         <p className="rise font-mono text-xs uppercase tracking-[0.3em] text-accent">Operator + posi-track + tipper / one booking</p>
