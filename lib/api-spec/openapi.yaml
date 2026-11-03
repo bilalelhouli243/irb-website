@@ -11,6 +11,25 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /enquiries:
+    post:
+      operationId: createEnquiry
+      summary: Submit a job quote enquiry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EnquiryInput"
+      responses:
+        "201":
+          description: Enquiry recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnquiryReceipt"
+        "400":
+          description: Invalid enquiry
   /healthz:
     get:
       operationId: healthCheck
@@ -26,6 +45,44 @@ paths:
                 $ref: "#/components/schemas/HealthStatus"
 components:
   schemas:
+    EnquiryInput:
+      type: object
+      required: [name, phone, suburb, service, description]
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 120
+        phone:
+          type: string
+          minLength: 8
+          maxLength: 30
+        email:
+          type: string
+          maxLength: 254
+        suburb:
+          type: string
+          minLength: 2
+          maxLength: 150
+        service:
+          type: string
+          minLength: 2
+          maxLength: 100
+        description:
+          type: string
+          minLength: 10
+          maxLength: 5000
+        preferredDate:
+          type: string
+          maxLength: 30
+    EnquiryReceipt:
+      type: object
+      required: [reference, message]
+      properties:
+        reference:
+          type: string
+        message:
+          type: string
     HealthStatus:
       type: object
       properties:

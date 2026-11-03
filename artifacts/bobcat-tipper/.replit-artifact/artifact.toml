@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "IRB TIPPERS"
+description = "An Australian operated earthmoving services website for posi-track bobcat and tipper truck jobs. Operator supplied, not dry hire, with service information and job enquiries."
+version = "1.0.0"
+id = "artifacts/bobcat-tipper"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21691
+
+[services.development]
+run = "pnpm --filter @workspace/bobcat-tipper run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/bobcat-tipper", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/bobcat-tipper/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21691"
+BASE_PATH = "/"

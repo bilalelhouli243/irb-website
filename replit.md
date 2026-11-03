@@ -1,6 +1,6 @@
-# [Project name]
+# IRB TIPPERS
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Website for an operated earthmoving service supplying a driver/operator, posi-track bobcat and tipper truck, with saved quote enquiries.
 
 ## Run & Operate
 
@@ -34,7 +34,9 @@ _Describe the high-level user-facing capabilities of this app once they exist._
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Business name is IRB TIPPERS.
+- Offer the service with an operator and machinery, not dry hire or self-drive rental.
+- Service area and contact details have not been supplied; do not invent them.
 
 ## Gotchas
 
