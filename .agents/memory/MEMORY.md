@@ -1,0 +1,1 @@
+- [Machinery imagery](machinery-imagery.md) — Use a big Volvo tipper beside an orange Kubota bobcat for the front picture.
