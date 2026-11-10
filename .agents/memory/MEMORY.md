@@ -1,1 +1,1 @@
-- [Machinery imagery](machinery-imagery.md) — Use a big Volvo tipper beside an orange Kubota bobcat for the front picture.
+- [Machinery presentation](machinery-imagery.md) — IRB TIPPERS is text-only; describe the kit as a truck and posi bobcat.

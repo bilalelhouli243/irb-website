@@ -1,17 +1,8 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useCreateEnquiry } from "@workspace/api-client-react";
-import { ArrowRight, ArrowUpRight, Check, Loader2, Menu, X, Truck, Shovel, HardHat, ClipboardList, AlertTriangle } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowRight, ArrowUpRight, Menu, X, Truck, Shovel, HardHat } from "lucide-react";
 
-const SERVICES = [
-  "Site clearing",
-  "Excavation and digging",
-  "Levelling and site prep",
-  "Soil and spoil removal",
-  "Landscape supply delivery",
-  "Driveway and slab prep",
-  "Pool and trench backfill",
-  "Something else",
-];
+const PHONE_LINK = "tel:+61410935061";
+const PHONE_DISPLAY = "0410 935 061";
 
 function useReveal() {
   useEffect(() => {
@@ -46,8 +37,8 @@ function Nav() {
           {links.map(([h, l]) => (
             <a key={h} href={h} className="opacity-80 transition hover:text-accent hover:opacity-100" data-testid={`link-nav-${h.slice(1)}`}>{l}</a>
           ))}
-          <a href="#quote" className="group inline-flex items-center gap-2 bg-accent px-4 py-2.5 font-bold text-accent-foreground transition hover:bg-primary hover:text-primary-foreground" data-testid="link-nav-quote">
-            Get a quote <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+          <a href={PHONE_LINK} className="group inline-flex items-center gap-2 bg-accent px-4 py-2.5 font-bold text-accent-foreground transition hover:bg-primary hover:text-primary-foreground" data-testid="link-nav-quote">
+            Call for a quote <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </a>
         </nav>
         <button className="md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)} data-testid="button-menu">
@@ -56,9 +47,10 @@ function Nav() {
       </div>
       {open && (
         <nav className="flex flex-col gap-1 px-5 pb-6 text-secondary-foreground md:hidden">
-          {[...links, ["#quote", "Get a quote"]].map(([h, l]) => (
+          {links.map(([h, l]) => (
             <a key={h} href={h} onClick={() => setOpen(false)} className="border-b border-white/10 py-3 font-display text-xl">{l}</a>
           ))}
+          <a href={PHONE_LINK} onClick={() => setOpen(false)} className="border-b border-white/10 py-3 font-display text-xl">Call for a quote</a>
         </nav>
       )}
     </header>
@@ -69,19 +61,18 @@ function Hero() {
   return (
     <section id="top" className="relative min-h-[100dvh] overflow-hidden bg-secondary text-secondary-foreground">
       <div className="relative mx-auto flex min-h-[100dvh] max-w-7xl flex-col justify-end px-5 pb-16 pt-32">
-        <p className="rise font-mono text-xs uppercase tracking-[0.3em] text-accent">Operator + posi-track + tipper / one booking</p>
+        <p className="rise font-mono text-xs uppercase tracking-[0.3em] text-accent">Operator + posi bobcat + truck / one booking</p>
         <h1 className="rise mt-5 font-display text-[clamp(3rem,11vw,9.5rem)] leading-[0.85]" style={{ animationDelay: ".1s" }}>
           We bring<br />the machines.<br /><span className="text-primary">And the driver.</span>
         </h1>
         <div className="rise mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between" style={{ animationDelay: ".25s" }}>
           <p className="max-w-lg text-lg leading-relaxed text-secondary-foreground/85">
-            IRB TIPPERS is a new earthmoving crew for homeowners, landscapers and builders. You get an operator, a posi-track bobcat and a tipper truck turning up together. No dry hire. No self-drive. No juggling three bookings.
+            IRB TIPPERS is an earthmoving crew for homeowners, landscapers and builders. You get an operator, a posi bobcat and a truck turning up together. No dry hire. No self-drive. No juggling three bookings.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="#quote" className="group inline-flex items-center gap-3 bg-primary px-7 py-4 text-lg font-bold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-accent hover:text-accent-foreground" data-testid="link-hero-quote">
-              Tell us about your job <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
+            <a href={PHONE_LINK} className="group inline-flex items-center gap-3 bg-primary px-7 py-4 text-lg font-bold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-accent hover:text-accent-foreground" data-testid="link-hero-quote">
+              Call for a quote <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
             </a>
-            <a href="#crew" className="inline-flex items-center gap-2 border border-secondary-foreground/40 px-6 py-4 font-semibold transition hover:border-accent hover:text-accent" data-testid="link-hero-setup">See the setup</a>
           </div>
         </div>
       </div>
@@ -106,8 +97,8 @@ function Marquee() {
 function Crew() {
   const items = [
     { icon: HardHat, k: "01", t: "The operator", d: "A driver who runs the gear on your site, so you are not learning a machine on your own block or paying for one sitting idle." },
-    { icon: Shovel, k: "02", t: "The Kubota posi-track bobcat", d: "A tracked loader that spreads its weight, handles soft ground better than wheels and gets into tighter backyard access." },
-    { icon: Truck, k: "03", t: "The Volvo tipper truck", d: "Spoil goes straight in the tray and off site. Material for the job can come in the same way." },
+    { icon: Shovel, k: "02", t: "The posi bobcat", d: "A tracked loader that spreads its weight, handles soft ground better than wheels and gets into tighter backyard access." },
+    { icon: Truck, k: "03", t: "The truck", d: "Spoil goes straight in the tray and off site. Material for the job can come in the same way." },
   ];
   return (
     <section id="crew" className="bg-background py-24 md:py-32">
@@ -148,7 +139,7 @@ function Split() {
       <div className="mx-auto max-w-7xl px-5">
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">One coordinated crew</p>
         <h2 className="mt-5 max-w-5xl font-display text-5xl leading-[0.95] md:text-8xl">
-          Kubota bobcat.<br />Volvo tipper.<br /><span className="text-primary">One operator.</span>
+          Posi bobcat.<br />Truck.<br /><span className="text-primary">One operator.</span>
         </h2>
         <p className="mt-7 max-w-xl text-lg leading-relaxed text-secondary-foreground/75">
           We bring the right machines and the person to run them, so the work and cart-away happen together.
@@ -177,7 +168,7 @@ function Jobs() {
       <div className="mx-auto max-w-7xl px-5">
         <div className="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <h2 className="font-display text-5xl leading-[0.9] md:text-7xl">The kind of<br />work we do</h2>
-          <p className="max-w-sm text-muted-foreground">Not sure your job fits? Describe it in the enquiry form. If it is not a good match, we will say so.</p>
+          <p className="max-w-sm text-muted-foreground">Not sure your job fits? Give us a call and describe what you need. If it is not a good match, we will say so.</p>
         </div>
         <div className="mt-14 grid gap-px border-2 border-secondary bg-secondary sm:grid-cols-2 lg:grid-cols-3">
           {jobs.map(([t, d], i) => (
@@ -210,10 +201,10 @@ function Jobs() {
 
 function Process() {
   const steps = [
-    ["Send the details", "Use the form below. Tell us the suburb, the job and anything about access."],
-    ["We get back to you", "We review the enquiry and contact you on the number you give us to talk it through."],
+    ["Give us a call", "Tell us the suburb, the job and anything about access."],
+    ["Talk through the job", "We will discuss what needs doing and answer your questions."],
     ["Quote and timing", "Once we understand the job, you get a quote and we agree on a day together."],
-    ["We turn up as one", "Operator, posi-track and tipper arrive together and get to work."],
+    ["We turn up as one", "Operator, posi bobcat and truck arrive together and get to work."],
   ];
   return (
     <section id="process" className="relative bg-secondary py-24 text-secondary-foreground md:py-32">
@@ -239,11 +230,11 @@ function Process() {
 
 function Faq() {
   const qs = [
-    ["Can I hire just the bobcat or just the truck?", "No. IRB TIPPERS supplies the operator, posi-track bobcat and tipper truck together. We do not offer dry hire or self-drive."],
-    ["What areas do you cover?", "Our service area has not been published yet. Put your suburb in the enquiry and we will let you know whether we can reach you."],
+    ["Can I hire just the bobcat or just the truck?", "No. IRB TIPPERS supplies the operator, posi bobcat and truck together. We do not offer dry hire or self-drive."],
+    ["What areas do you cover?", "Our service area has not been published yet. Call us with your suburb and we will let you know whether we can reach you."],
     ["How much does it cost?", "Every job is different, so we quote once we understand the work, access and what needs to be carted away or brought in."],
-    ["What should I put in my enquiry?", "What needs doing, roughly how big the area is, how the machines get in, and whether material is coming in or going out."],
-    ["Does submitting the form book a date?", "No. The form saves your enquiry so we can review it and contact you. Nothing is booked until we have spoken and agreed on it."],
+    ["What should I have ready when I call?", "Tell us what needs doing, roughly how big the area is, how the machines get in, and whether material is coming in or going out."],
+    ["Does calling book a date?", "No. We will discuss the job and quote first, then agree on timing together."],
   ];
   return (
     <section id="faq" className="bg-background py-24 md:py-32">
@@ -265,112 +256,19 @@ function Faq() {
   );
 }
 
-const field = "w-full border-2 border-secondary/25 bg-card px-4 py-3 text-base outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15 user-invalid:border-destructive";
-const label = "mb-2 block font-mono text-xs uppercase tracking-widest";
-
 function Quote() {
-  const m = useCreateEnquiry();
-  const formRef = useRef<HTMLFormElement>(null);
-  const [service, setService] = useState("");
-
-  function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const g = (k: string) => String(f.get(k) ?? "").trim();
-    const email = g("email");
-    const preferredDate = g("preferredDate");
-    m.mutate({
-      data: {
-        name: g("name"),
-        phone: g("phone"),
-        suburb: g("suburb"),
-        service: g("service"),
-        description: g("description"),
-        ...(email ? { email } : {}),
-        ...(preferredDate ? { preferredDate } : {}),
-      },
-    });
-  }
-
   return (
     <section id="quote" className="relative overflow-hidden bg-primary py-24 text-primary-foreground md:py-32">
-      <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-[5fr_7fr]">
-        <div className="reveal">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">Quote enquiry</p>
-          <h2 className="mt-4 font-display text-5xl leading-[0.9] md:text-7xl">What are we moving?</h2>
-          <p className="mt-6 max-w-md text-lg text-primary-foreground/85">Tell us about the job in your own words. Your enquiry is saved for us to review, then we get in touch to talk it through and quote.</p>
-          <ul className="mt-10 space-y-3 text-primary-foreground/90">
-            {["Operator, posi-track and tipper together", "No obligation to go ahead", "Submitting does not lock in a booking"].map((t) => (
-              <li key={t} className="flex items-center gap-3"><Check className="h-5 w-5 text-accent" />{t}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="reveal bg-background p-6 text-foreground shadow-[12px_12px_0_hsl(var(--secondary))] md:p-10">
-          {m.isSuccess ? (
-            <div role="status" aria-live="polite" className="py-6" data-testid="status-enquiry-success">
-              <span className="grid h-14 w-14 place-items-center bg-primary text-primary-foreground"><ClipboardList /></span>
-              <h3 className="mt-6 font-display text-4xl">Enquiry saved</h3>
-              <p className="mt-3 text-muted-foreground">{m.data.message}</p>
-              <div className="mt-8 border-2 border-dashed border-secondary p-5">
-                <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Your reference</p>
-                <p className="mt-1 font-mono text-3xl font-bold text-primary" data-testid="text-reference">{m.data.reference}</p>
-              </div>
-              <p className="mt-6 text-sm text-muted-foreground">Keep this reference handy. Your enquiry has been recorded for review. This is not a booking confirmation and no email has been sent.</p>
-              <button onClick={() => { m.reset(); setService(""); }} className="mt-8 inline-flex items-center gap-2 border-2 border-secondary px-5 py-3 font-bold transition hover:bg-secondary hover:text-secondary-foreground" data-testid="button-new-enquiry">Send another enquiry</button>
-            </div>
-          ) : (
-            <form ref={formRef} onSubmit={submit} className="grid gap-5 sm:grid-cols-2" aria-busy={m.isPending}>
-              <div>
-                <label htmlFor="name" className={label}>Name *</label>
-                <input id="name" name="name" required minLength={2} maxLength={120} autoComplete="name" className={field} data-testid="input-name" />
-              </div>
-              <div>
-                <label htmlFor="phone" className={label}>Phone *</label>
-                <input id="phone" name="phone" type="tel" required minLength={8} maxLength={30} autoComplete="tel" className={field} data-testid="input-phone" />
-              </div>
-              <div>
-                <label htmlFor="email" className={label}>Email <span className="normal-case opacity-60">(optional)</span></label>
-                <input id="email" name="email" type="email" maxLength={254} autoComplete="email" className={field} data-testid="input-email" />
-              </div>
-              <div>
-                <label htmlFor="suburb" className={label}>Job suburb *</label>
-                <input id="suburb" name="suburb" required minLength={2} maxLength={150} autoComplete="address-level2" className={field} data-testid="input-suburb" />
-              </div>
-              <fieldset className="sm:col-span-2">
-                <legend className={label}>Type of job *</legend>
-                <div className="flex flex-wrap gap-2">
-                  {SERVICES.map((s, i) => (
-                    <label key={s} className={`cursor-pointer border-2 px-3 py-2 text-sm font-semibold transition has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-primary/30 ${service === s ? "border-primary bg-primary text-primary-foreground" : "border-secondary/25 hover:border-secondary"}`}>
-                      <input type="radio" name="service" value={s} required checked={service === s} onChange={() => setService(s)} className="sr-only" data-testid={`radio-service-${i}`} />
-                      {s}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-              <div className="sm:col-span-2">
-                <label htmlFor="description" className={label}>Describe the job *</label>
-                <textarea id="description" name="description" required minLength={10} maxLength={5000} rows={5} placeholder="What needs doing, rough size of the area, machine access, material coming in or going out..." className={field} data-testid="input-description" />
-              </div>
-              <div>
-                <label htmlFor="preferredDate" className={label}>Preferred date <span className="normal-case opacity-60">(optional)</span></label>
-                <input id="preferredDate" name="preferredDate" type="date" className={field} data-testid="input-date" />
-              </div>
-              <div className="flex items-end">
-                <button type="submit" disabled={m.isPending} className="group inline-flex w-full items-center justify-center gap-3 bg-secondary px-6 py-4 text-lg font-bold text-secondary-foreground transition hover:bg-primary disabled:cursor-wait disabled:opacity-70" data-testid="button-submit">
-                  {m.isPending ? (<><Loader2 className="h-5 w-5 animate-spin" />Sending</>) : (<>Send enquiry <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" /></>)}
-                </button>
-              </div>
-              {m.isError && (
-                <div role="alert" className="flex gap-3 border-l-4 border-destructive bg-destructive/10 p-4 text-sm sm:col-span-2" data-testid="status-enquiry-error">
-                  <AlertTriangle className="h-5 w-5 shrink-0 text-destructive" />
-                  <p>Your enquiry did not go through. Please check your details and try again. Nothing has been lost from the form.</p>
-                </div>
-              )}
-              <p className="text-xs text-muted-foreground sm:col-span-2">Fields marked * are required. We use your details only to respond to this enquiry.</p>
-            </form>
-          )}
-        </div>
+      <div className="mx-auto max-w-7xl px-5">
+        <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">Call for a quote</p>
+        <h2 className="mt-4 max-w-5xl font-display text-5xl leading-[0.9] md:text-8xl">Call for a quote.</h2>
+        <p className="mt-6 max-w-xl text-lg text-primary-foreground/85">
+          Call IRB TIPPERS to talk through your job, the site access and what needs moving.
+        </p>
+        <a href={PHONE_LINK} className="mt-10 inline-flex items-center gap-3 bg-secondary px-7 py-4 text-lg font-bold text-secondary-foreground transition hover:-translate-y-0.5 hover:bg-accent hover:text-accent-foreground" data-testid="link-call-for-quote">
+          Call for a quote <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
+        </a>
+        <p className="mt-4 font-mono text-lg tracking-wider">{PHONE_DISPLAY}</p>
       </div>
     </section>
   );
@@ -382,10 +280,10 @@ function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="font-display text-[clamp(3rem,10vw,7rem)] leading-none">IRB <span className="text-primary">Tippers</span></p>
-          <p className="mt-3 text-secondary-foreground/70">Operator, posi-track bobcat and tipper truck. Australia.</p>
+          <p className="mt-3 text-secondary-foreground/70">Operator, posi bobcat and truck. Australia.</p>
         </div>
         <div className="text-sm text-secondary-foreground/70">
-          <a href="#quote" className="font-bold text-accent hover:underline" data-testid="link-footer-quote">Send a quote enquiry</a>
+          <a href={PHONE_LINK} className="font-bold text-accent hover:underline" data-testid="link-footer-quote">Call for a quote: {PHONE_DISPLAY}</a>
           <p className="mt-2">&copy; {new Date().getFullYear()} IRB TIPPERS</p>
         </div>
       </div>

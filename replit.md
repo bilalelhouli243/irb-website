@@ -1,6 +1,6 @@
 # IRB TIPPERS
 
-Website for an operated earthmoving service supplying a driver/operator, posi-track bobcat and tipper truck, with saved quote enquiries.
+Website for an operated earthmoving service supplying a driver/operator, posi bobcat and truck, with a call-for-quote contact button.
 
 ## Run & Operate
 
@@ -36,7 +36,9 @@ _Describe the high-level user-facing capabilities of this app once they exist._
 
 - Business name is IRB TIPPERS.
 - Offer the service with an operator and machinery, not dry hire or self-drive rental.
-- Service area and contact details have not been supplied; do not invent them.
+- Refer to the machinery as a truck and posi bobcat; do not use brand names in site copy.
+- Call-for-a-quote button phone number: 0410 935 061.
+- Service area has not been supplied; do not invent it.
 
 ## Gotchas
 

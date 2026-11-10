@@ -1,10 +1,10 @@
 ---
-name: Machinery imagery
-description: User's specific machinery and terminology for IRB TIPPERS imagery.
+name: Machinery presentation
+description: User's current preference for how IRB TIPPERS presents its machinery.
 ---
 
-The front picture should show a big Volvo tipper with a Kubota bobcat next to it. The user explicitly repeated "Kubota bobcat"; retain that wording when discussing it.
+The IRB TIPPERS website should not include photos. Describe the equipment in text as a truck and a posi bobcat; do not use truck or bobcat brand names in site copy.
 
-**Why:** The user requested these specific machines and corrected the wording.
+**Why:** The user asked for a text-only site and explicitly corrected the machine wording.
 
-**How to apply:** Preserve this pairing when replacing the front image; do not substitute a generic white loader or a different truck brand.
+**How to apply:** Keep imagery out of the site and use the user's exact generic equipment terms in its copy.
