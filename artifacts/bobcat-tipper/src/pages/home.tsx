@@ -2,9 +2,6 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useCreateEnquiry } from "@workspace/api-client-react";
 import { ArrowRight, ArrowUpRight, Check, Loader2, Menu, X, Truck, Shovel, HardHat, ClipboardList, AlertTriangle } from "lucide-react";
 
-const BASE = import.meta.env.BASE_URL;
-const img = (n: string) => `${BASE}images/${n}`;
-
 const SERVICES = [
   "Site clearing",
   "Excavation and digging",
@@ -71,8 +68,6 @@ function Nav() {
 function Hero() {
   return (
     <section id="top" className="relative min-h-[100dvh] overflow-hidden bg-secondary text-secondary-foreground">
-      <img src={img("hero-volvo-kubota.jpg")} alt="Big white Volvo tipper truck with an orange Kubota bobcat parked beside it" className="absolute inset-0 h-full w-full object-cover opacity-60" />
-      <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/50 to-secondary/30" />
       <div className="relative mx-auto flex min-h-[100dvh] max-w-7xl flex-col justify-end px-5 pb-16 pt-32">
         <p className="rise font-mono text-xs uppercase tracking-[0.3em] text-accent">Operator + posi-track + tipper / one booking</p>
         <h1 className="rise mt-5 font-display text-[clamp(3rem,11vw,9.5rem)] leading-[0.85]" style={{ animationDelay: ".1s" }}>
@@ -111,8 +106,8 @@ function Marquee() {
 function Crew() {
   const items = [
     { icon: HardHat, k: "01", t: "The operator", d: "A driver who runs the gear on your site, so you are not learning a machine on your own block or paying for one sitting idle." },
-    { icon: Shovel, k: "02", t: "The posi-track bobcat", d: "A tracked loader that spreads its weight, handles soft ground better than wheels and gets into tighter backyard access." },
-    { icon: Truck, k: "03", t: "The tipper truck", d: "Spoil goes straight in the tray and off site. Material for the job can come in the same way." },
+    { icon: Shovel, k: "02", t: "The Kubota posi-track bobcat", d: "A tracked loader that spreads its weight, handles soft ground better than wheels and gets into tighter backyard access." },
+    { icon: Truck, k: "03", t: "The Volvo tipper truck", d: "Spoil goes straight in the tray and off site. Material for the job can come in the same way." },
   ];
   return (
     <section id="crew" className="bg-background py-24 md:py-32">
@@ -149,14 +144,15 @@ function Crew() {
 
 function Split() {
   return (
-    <section className="grid bg-secondary text-secondary-foreground md:grid-cols-2">
-      <div className="group relative h-[60vh] overflow-hidden md:h-[80vh]">
-        <img src={img("track.jpg")} alt="Posi-track tracks and bucket levelling dirt" className="h-full w-full object-cover transition duration-1000 group-hover:scale-105" />
-        <span className="absolute bottom-5 left-5 bg-secondary px-3 py-1 font-mono text-xs uppercase tracking-widest">Posi-track on the ground</span>
-      </div>
-      <div className="group relative h-[60vh] overflow-hidden md:h-[80vh]">
-        <img src={img("tipper.jpg")} alt="Tipper truck with tray raised unloading soil" className="h-full w-full object-cover transition duration-1000 group-hover:scale-105" />
-        <span className="absolute bottom-5 left-5 bg-primary px-3 py-1 font-mono text-xs uppercase tracking-widest text-primary-foreground">Tipper on the road</span>
+    <section className="bg-secondary py-20 text-secondary-foreground md:py-28">
+      <div className="mx-auto max-w-7xl px-5">
+        <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">One coordinated crew</p>
+        <h2 className="mt-5 max-w-5xl font-display text-5xl leading-[0.95] md:text-8xl">
+          Kubota bobcat.<br />Volvo tipper.<br /><span className="text-primary">One operator.</span>
+        </h2>
+        <p className="mt-7 max-w-xl text-lg leading-relaxed text-secondary-foreground/75">
+          We bring the right machines and the person to run them, so the work and cart-away happen together.
+        </p>
       </div>
     </section>
   );
@@ -196,7 +192,7 @@ function Jobs() {
         <div className="mt-24 grid gap-10 md:grid-cols-[1fr_2fr]">
           <div className="reveal">
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">Who it is for</p>
-            <img src={img("levelled.jpg")} alt="Freshly levelled backyard ready for landscaping" className="mt-6 aspect-[4/5] w-full object-cover" />
+            <h3 className="mt-6 font-display text-4xl leading-tight md:text-5xl">Homeowners.<br />Landscapers.<br />Builders.</h3>
           </div>
           <div className="flex flex-col justify-center">
             {who.map(([t, d], i) => (
@@ -246,7 +242,7 @@ function Faq() {
     ["Can I hire just the bobcat or just the truck?", "No. IRB TIPPERS supplies the operator, posi-track bobcat and tipper truck together. We do not offer dry hire or self-drive."],
     ["What areas do you cover?", "Our service area has not been published yet. Put your suburb in the enquiry and we will let you know whether we can reach you."],
     ["How much does it cost?", "Every job is different, so we quote once we understand the work, access and what needs to be carted away or brought in."],
-    ["What should I put in my enquiry?", "What needs doing, roughly how big the area is, how the machines get in, and whether material is coming in or going out. Photos help when we talk."],
+    ["What should I put in my enquiry?", "What needs doing, roughly how big the area is, how the machines get in, and whether material is coming in or going out."],
     ["Does submitting the form book a date?", "No. The form saves your enquiry so we can review it and contact you. Nothing is booked until we have spoken and agreed on it."],
   ];
   return (
@@ -400,7 +396,7 @@ function Footer() {
 export default function Home() {
   useReveal();
   return (
-    <main className="grain">
+    <main>
       <Nav />
       <Hero />
       <Marquee />
