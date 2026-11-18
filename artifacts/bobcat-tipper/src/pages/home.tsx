@@ -7,7 +7,7 @@ const PHONE_LINK = "tel:+61410935061";
 const services = [
   {
     title: "Posi-Track & Bobcat\nservice with operator",
-    description: "Professional smudge bar operator with 15+ years of experience carrying out Bobcat and Posi-Track excavation, site preparation, levelling, landscaping, soil removal and general earthmoving.",
+    description: "Professional smudge bar operator with 15+ years of experience carrying out Bobcat and Posi-Track excavation, site preparation, levelling, landscaping, soil removal and general earthmoving. Efficient bin loading with heavy machinery is also available.",
   },
   {
     title: "Tandem tipper service\nwith operator",
@@ -78,8 +78,12 @@ function Services() {
   return (
     <section className="section services-section" id="services">
       <div className="section-head">
-        <div><p className="eyebrow">What we do</p><h2>Right machine.<br /><span>Right for the job.</span></h2></div>
-        <p className="section-intro">Posi-Track, Bobcat, 1.7T excavator and tandem tipper services are provided with a professional operator. Tell us what the site needs and we can discuss a practical fit.</p>
+        <div>
+          <p className="eyebrow">What we do</p>
+          <h2>Services we offer</h2>
+          <div className="services-heading-lines" aria-hidden="true"><span /><span /><span /></div>
+        </div>
+        <p className="section-intro">Landscaping for residential, industrial and warehousing sites, plus body corporate clean-ups and maintenance. Concrete pathways and driveways, with all preparation work handled from start to finish. Operator-provided Posi-Track, Bobcat, excavator and tipper services.</p>
       </div>
       <div className="service-list">
         {services.map(({ title, description }) => (
@@ -90,7 +94,7 @@ function Services() {
           </article>
         ))}
       </div>
-      <div className="operator-note"><span className="note-line" /><p><strong>Professional operator provided.</strong> 15+ years of experience across all services. Equipment is not supplied for self-drive.</p></div>
+      <div className="operator-note"><span className="note-line" /><p><strong>Professional operator provided.</strong> 15+ years of experience across all services. Fully insured machinery and public liability. Equipment is not supplied for self-drive.</p></div>
     </section>
   );
 }
