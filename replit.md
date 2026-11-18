@@ -1,6 +1,6 @@
 # IRB TIPPERS
 
-Professional, photo-led website for operator-included Posi-Track, tandem tipper, and excavation services, with a public quote form. The operator has over 15 years of experience.
+Professional, photo-led website for operator-provided Posi-Track, 1.7T excavator, tandem tipper, and site preparation services, with a public quote form. The operator has over 15 years of experience.
 
 ## Run & Operate
 
@@ -35,7 +35,8 @@ _Describe the high-level user-facing capabilities of this app once they exist._
 ## User preferences
 
 - Business name is IRB TIPPERS.
-- Describe the business as providing Posi-Track, tipper and excavation services, not equipment hire.
+- Describe the business as providing Posi-Track, 1.7T excavator, tipper and site preparation services, not equipment hire.
+- Describe the 1.7T excavator as suitable for trenching, digging and light excavation jobs.
 - An operator carries out every service; do not suggest self-drive.
 - State that the professional machine operator has over 15 years of experience.
 - Use yellow, blue and white as centralized website colors.

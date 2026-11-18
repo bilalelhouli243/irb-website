@@ -19,13 +19,13 @@ const services = [
   },
   {
     number: "03",
-    title: "Excavation &\nsite preparation",
-    description: "Excavation, site clearing, ground preparation and levelling for residential, commercial and construction projects. Tell us about access and the work planned.",
+    title: "1.7T excavator\nservice with operator",
+    description: "For trenching, digging and other light excavation jobs. Share the job details and site access so we can discuss whether the 1.7T excavator is suitable.",
     icon: HardHat,
   },
 ];
 
-const galleryItems = ["Posi-Track work", "Tandem tipper", "Site preparation"];
+const galleryItems = ["Posi-Track work", "Tandem tipper", "1.7T excavator"];
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -67,7 +67,7 @@ function Hero() {
         <p className="eyebrow hero-eyebrow"><span /> Australian operator-provided services</p>
             <h1>IRB TIPPERS –<br /><em>Professional</em><br />excavation &amp;<br />earthmoving</h1>
         <div className="hero-bottom">
-          <p>Posi-Track and tandem tipper services with a professional machine operator bringing over 15 years of experience to residential, commercial and construction projects.</p>
+          <p>Posi-Track, 1.7T excavator and tandem tipper services, carried out by a professional machine operator with over 15 years of experience.</p>
           <div className="hero-actions">
             <a href="#quote" className="button button-yellow">Request a quote <ArrowRight size={18} /></a>
             <a href="#contact" className="button button-outline">Contact us</a>
@@ -85,13 +85,13 @@ function Services() {
     <section className="section services-section" id="services">
       <div className="section-head">
         <div><p className="eyebrow">What we do</p><h2>Right machine.<br /><span>Right for the job.</span></h2></div>
-        <p className="section-intro">Posi-Track and tandem tipper services are provided with a professional operator. Tell us what the site needs and we can discuss a practical fit.</p>
+        <p className="section-intro">Posi-Track, 1.7T excavator and tandem tipper services are provided with a professional operator. Tell us what the site needs and we can discuss a practical fit.</p>
       </div>
       <div className="service-list">
         {services.map(({ number, title, description, icon: Icon }) => (
           <article className="service-row" key={number}>
             <span className="service-number">{number}</span>
-            <img className={`service-photo service-photo-${number}`} src="/images/machinery-pair.jpg" alt="Representative Posi-Track and tipper machinery" loading="lazy" />
+            <img className={`service-photo service-photo-${number}`} src="/images/machinery-pair.jpg" alt="Representative earthmoving machinery" loading="lazy" />
             <div className="service-title-wrap"><Icon className="service-icon" strokeWidth={1.5} /><h3>{title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3></div>
             <p>{description}</p>
             <a href="#quote" className="service-arrow" aria-label={`Request a quote for ${title.replace("\n", " ")}`}><ArrowRight size={19} /></a>
@@ -110,7 +110,7 @@ function About() {
       <div className="about-copy">
         <p className="eyebrow">A straightforward approach</p>
         <h2>Clear answers.<br /><span>Solid work.</span></h2>
-        <p>IRB TIPPERS provides Posi-Track, tandem tipper and excavation services for residential, commercial and construction projects. Services are carried out by a professional machine operator with over 15 years of experience.</p>
+        <p>IRB TIPPERS provides Posi-Track, 1.7T excavator, tandem tipper and site preparation services for residential, commercial and construction projects. The services are carried out by a professional machine operator with over 15 years of experience.</p>
         <p>We focus on reliable service, clear communication and quality workmanship, with the aim of leaving customers satisfied with the work.</p>
         <p>Tell us what needs doing, where the job is and what access is like. We’ll talk through the work and the equipment that may suit.</p>
         <a href="#contact" className="text-link">Contact us <ArrowRight size={17} /></a>
@@ -213,8 +213,9 @@ function QuoteForm() {
             <span className="select-wrap"><select name="service" value={selectedService} onChange={(event) => setSelectedService(event.target.value)} required data-testid="select-service">
               <option value="" disabled>Select a service</option>
               <option>Posi-Track service with operator</option>
+              <option>1.7T excavator service with operator</option>
               <option>Tandem tipper service with operator</option>
-              <option>Excavation and site preparation</option>
+              <option>Site preparation</option>
               <option>Not sure — let’s discuss</option>
             </select><ChevronDown size={16} /></span>
           </label>
