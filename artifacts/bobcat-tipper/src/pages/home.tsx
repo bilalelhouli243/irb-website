@@ -84,17 +84,7 @@ function Services() {
           <div className="services-heading-lines" aria-hidden="true"><span /><span /><span /></div>
         </div>
       </div>
-      <div className="service-list">
-        {services.map(({ title, description }) => (
-          <article className="service-row" key={title}>
-            <div className="service-title-wrap"><h3>{title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3></div>
-            <p>{description}</p>
-            <a href="#quote" className="service-link">Request a quote</a>
-          </article>
-        ))}
-      </div>
       <div className="services-offered">
-        <h3>Our services</h3>
         <ul className="services-bullets">
           <li><span aria-hidden="true" />Posi-Track services</li>
           <li><span aria-hidden="true" />Bobcat smudge bar services</li>
@@ -106,6 +96,15 @@ function Services() {
           <li><span aria-hidden="true" />Efficient bin loading with heavy machinery</li>
           <li><span aria-hidden="true" />Professional operator provided — 15+ years of experience across all services. Fully insured machinery and public liability. Equipment is not supplied for self-drive.</li>
         </ul>
+      </div>
+      <div className="service-list">
+        {services.map(({ title, description }) => (
+          <article className="service-row" key={title}>
+            <div className="service-title-wrap"><h3>{title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3></div>
+            <p>{description}</p>
+            <a href="#quote" className="service-link">Request a quote</a>
+          </article>
+        ))}
       </div>
     </section>
   );
