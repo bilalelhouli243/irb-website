@@ -1,10 +1,43 @@
-import { useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useCreateEnquiry, useRequestUploadUrl } from "@workspace/api-client-react";
-import { ArrowDown, ArrowRight, Check, ChevronDown, Menu, Phone, X } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
 
 const PHONE = "0410 935 061";
 const PHONE_LINK = "tel:+61410935061";
 const EMAIL = "irbtippers@gmail.com";
+const ContactDialogContext = createContext<(() => void) | null>(null);
+
+function ContactAction({ className, children, onClick }: { className: string; children: ReactNode; onClick?: () => void }) {
+  const openContactDialog = useContext(ContactDialogContext);
+  if (!openContactDialog) throw new Error("Contact actions must be rendered inside the contact dialog provider.");
+
+  return <button type="button" className={className} onClick={() => { openContactDialog(); onClick?.(); }}>{children}</button>;
+}
+
+function ContactDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+
+  return (
+    <dialog ref={dialogRef} className="contact-dialog" onClose={onClose} aria-labelledby="contact-dialog-title">
+      <button type="button" className="contact-dialog-close" aria-label="Close contact options" onClick={() => dialogRef.current?.close()}><X size={20} /></button>
+      <p className="eyebrow">Get in touch</p>
+      <h2 id="contact-dialog-title">Contact us</h2>
+      <p className="contact-dialog-copy">Choose how you’d like to reach us.</p>
+      <div className="contact-dialog-options">
+        <a href={PHONE_LINK}><Phone size={18} />{PHONE}</a>
+        <a href={`mailto:${EMAIL}`}><Mail size={18} />{EMAIL}</a>
+      </div>
+    </dialog>
+  );
+}
+
 const services = [
   {
     title: "Posi-Track & Bobcat\nservice with operator",
@@ -39,7 +72,7 @@ function Header() {
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map(([href, label]) => <a href={href} key={href}>{label}</a>)}
-          <a href="#quote" className="nav-quote">Contact us <ArrowRight size={15} /></a>
+          <ContactAction className="nav-quote">Contact us <ArrowRight size={15} /></ContactAction>
         </nav>
         <button className="menu-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? <X /> : <Menu />}
@@ -47,7 +80,7 @@ function Header() {
       </div>
       {menuOpen && <nav className="mobile-nav" aria-label="Mobile navigation">
         {links.map(([href, label]) => <a href={href} key={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
-        <a href="#quote" onClick={() => setMenuOpen(false)}>Contact us <ArrowRight size={16} /></a>
+        <ContactAction className="mobile-contact" onClick={() => setMenuOpen(false)}>Contact us <ArrowRight size={16} /></ContactAction>
       </nav>}
     </header>
   );
@@ -64,8 +97,8 @@ function Hero() {
         <div className="hero-bottom">
           <p>Posi-Track, Bobcat, 1.7T excavator and tandem tipper services, carried out by a professional machine operator with 15+ years of experience.</p>
           <div className="hero-actions">
-            <a href="#quote" className="button button-yellow">Contact us <ArrowRight size={18} /></a>
-            <a href="#contact" className="button button-outline">Contact us</a>
+            <ContactAction className="button button-yellow">Contact us <ArrowRight size={18} /></ContactAction>
+            <ContactAction className="button button-outline">Contact us</ContactAction>
           </div>
         </div>
       </div>
@@ -103,7 +136,7 @@ function Services() {
           <article className="service-row" key={title}>
             <div className="service-title-wrap"><h3>{title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3></div>
             <p>{description}</p>
-            <a href="#quote" className="service-link">Contact us</a>
+            <ContactAction className="service-link">Contact us</ContactAction>
           </article>
         ))}
       </div>
@@ -121,7 +154,7 @@ function About() {
         <p>IRB TIPPERS provides Posi-Track, Bobcat smudge bar, 1.7T excavator, tandem tipper and site preparation services for residential, commercial and construction projects. The services are carried out by a professional machine operator with 15+ years of experience.</p>
         <p>We focus on reliable service, clear communication and quality workmanship, with the aim of leaving customers satisfied with the work.</p>
         <p>Tell us what needs doing, where the job is and what access is like. We’ll talk through the work and the equipment that may suit.</p>
-        <a href="#contact" className="text-link">Contact us <ArrowRight size={17} /></a>
+        <ContactAction className="text-link">Contact us <ArrowRight size={17} /></ContactAction>
         <div className="about-details">
           <div><span>Service area</span><strong>Melbourne</strong></div>
           <div><span>Enquiries</span><strong><a href={PHONE_LINK}>{PHONE}</a></strong></div>
@@ -254,7 +287,7 @@ function Footer() {
       <div className="footer-main">
         <div><a className="footer-brand" href="#home" aria-label="IRB Tippers home"><img src="/images/irb-tippers-logo.png" alt="IRB Tippers — Posi Bobcat and excavation" /></a><p>Professional excavation &amp; earthmoving.</p></div>
         <div className="footer-contact"><span>Get in touch</span><a href={PHONE_LINK}>{PHONE}</a><a className="footer-email" href={`mailto:${EMAIL}`}>{EMAIL}</a><span>Service area <strong>Melbourne</strong></span></div>
-        <a className="footer-cta" href="#quote">Contact us <ArrowRight size={18} /></a>
+        <ContactAction className="footer-cta">Contact us <ArrowRight size={18} /></ContactAction>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} IRB TIPPERS</span><a href="#home">Back to top ↑</a></div>
     </footer>
@@ -262,5 +295,13 @@ function Footer() {
 }
 
 export default function Home() {
-  return <main><Header /><Hero /><Services /><About /><Gallery /><QuoteForm /><Footer /></main>;
+  const [contactOpen, setContactOpen] = useState(false);
+  const openContact = useCallback(() => setContactOpen(true), []);
+  const closeContact = useCallback(() => setContactOpen(false), []);
+
+  return (
+    <ContactDialogContext.Provider value={openContact}>
+      <main><Header /><Hero /><Services /><About /><Gallery /><QuoteForm /><Footer /><ContactDialog open={contactOpen} onClose={closeContact} /></main>
+    </ContactDialogContext.Provider>
+  );
 }
