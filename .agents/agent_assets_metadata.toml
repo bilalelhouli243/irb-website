@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "HVv71aL15r72oYVSbLwBn"
+uri = "file://artifacts/bobcat-tipper/public/images/irb-tippers-logo.png"
+type = "image"
+title = "IRB Tippers logo"
+description = "The supplied IRB Tippers logo, preserved as provided. PNG download."
+logical_id = "f82674c5-c1a7-48f4-b60c-2b1062126c1a"
+content_hash = "sha256:6cef97c5498beba9090219aa70e151d29344046065fd7c1f592c3e4d4500a619"
+size = 896234
+mtime_ms = 1795039381631
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:c8046aaf-deef-453e-a111-3ace6c37ef13/f82674c5-c1a7-48f4-b60c-2b1062126c1a/fb6cc226-3be9-4722-a50c-a43a5ea6683e"
+storage_version_token = "1795039425413542"
+content_type = "image/png"

@@ -40,8 +40,7 @@ function Header() {
     <header className="site-header">
       <div className="nav-wrap">
         <a href="#home" className="brand" aria-label="IRB Tippers home">
-          <span className="brand-mark">IRB</span>
-          <span className="brand-name">TIPPERS</span>
+          <img src="/images/irb-tippers-logo.png" alt="IRB Tippers — Posi Bobcat and excavation" />
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map(([href, label]) => <a href={href} key={href}>{label}</a>)}
@@ -243,7 +242,7 @@ function Footer() {
   return (
     <footer className="footer" id="contact">
       <div className="footer-main">
-        <div><a className="footer-brand" href="#home">IRB <span>TIPPERS</span></a><p>Professional excavation &amp; earthmoving.</p></div>
+        <div><a className="footer-brand" href="#home" aria-label="IRB Tippers home"><img src="/images/irb-tippers-logo.png" alt="IRB Tippers — Posi Bobcat and excavation" /></a><p>Professional excavation &amp; earthmoving.</p></div>
         <div className="footer-contact"><span>Get in touch</span><a href={PHONE_LINK}>{PHONE}</a><button className="email-placeholder" type="button" disabled aria-label="Email contact, address to be confirmed" data-testid="button-email-placeholder">Email · To be confirmed</button><span>Service area <strong>To be confirmed</strong></span></div>
         <a className="footer-cta" href="#quote">Request a quote <ArrowRight size={18} /></a>
       </div>
