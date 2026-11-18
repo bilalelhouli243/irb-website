@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, Check, ChevronDown, Menu, Phone, X } from "lucid
 
 const PHONE = "0410 935 061";
 const PHONE_LINK = "tel:+61410935061";
+const EMAIL = "irbtippers@gmail.com";
 const services = [
   {
     title: "Posi-Track & Bobcat\nservice with operator",
@@ -38,7 +39,7 @@ function Header() {
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map(([href, label]) => <a href={href} key={href}>{label}</a>)}
-          <a href="#quote" className="nav-quote">Request a quote <ArrowRight size={15} /></a>
+          <a href="#quote" className="nav-quote">Contact us <ArrowRight size={15} /></a>
         </nav>
         <button className="menu-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? <X /> : <Menu />}
@@ -46,7 +47,7 @@ function Header() {
       </div>
       {menuOpen && <nav className="mobile-nav" aria-label="Mobile navigation">
         {links.map(([href, label]) => <a href={href} key={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
-        <a href="#quote" onClick={() => setMenuOpen(false)}>Request a quote <ArrowRight size={16} /></a>
+        <a href="#quote" onClick={() => setMenuOpen(false)}>Contact us <ArrowRight size={16} /></a>
       </nav>}
     </header>
   );
@@ -63,7 +64,7 @@ function Hero() {
         <div className="hero-bottom">
           <p>Posi-Track, Bobcat, 1.7T excavator and tandem tipper services, carried out by a professional machine operator with 15+ years of experience.</p>
           <div className="hero-actions">
-            <a href="#quote" className="button button-yellow">Request a quote <ArrowRight size={18} /></a>
+            <a href="#quote" className="button button-yellow">Contact us <ArrowRight size={18} /></a>
             <a href="#contact" className="button button-outline">Contact us</a>
           </div>
         </div>
@@ -102,7 +103,7 @@ function Services() {
           <article className="service-row" key={title}>
             <div className="service-title-wrap"><h3>{title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3></div>
             <p>{description}</p>
-            <a href="#quote" className="service-link">Request a quote</a>
+            <a href="#quote" className="service-link">Contact us</a>
           </article>
         ))}
       </div>
@@ -252,8 +253,8 @@ function Footer() {
     <footer className="footer" id="contact">
       <div className="footer-main">
         <div><a className="footer-brand" href="#home" aria-label="IRB Tippers home"><img src="/images/irb-tippers-logo.png" alt="IRB Tippers — Posi Bobcat and excavation" /></a><p>Professional excavation &amp; earthmoving.</p></div>
-        <div className="footer-contact"><span>Get in touch</span><a href={PHONE_LINK}>{PHONE}</a><button className="email-placeholder" type="button" disabled aria-label="Email contact, address to be confirmed" data-testid="button-email-placeholder">Email · To be confirmed</button><span>Service area <strong>Melbourne</strong></span></div>
-        <a className="footer-cta" href="#quote">Request a quote <ArrowRight size={18} /></a>
+        <div className="footer-contact"><span>Get in touch</span><a href={PHONE_LINK}>{PHONE}</a><a className="footer-email" href={`mailto:${EMAIL}`}>{EMAIL}</a><span>Service area <strong>Melbourne</strong></span></div>
+        <a className="footer-cta" href="#quote">Contact us <ArrowRight size={18} /></a>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} IRB TIPPERS</span><a href="#home">Back to top ↑</a></div>
     </footer>
