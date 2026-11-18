@@ -98,7 +98,6 @@ function Hero() {
           <p>Posi-Track, Bobcat, 1.7T excavator and tandem tipper services, carried out by a professional machine operator with 15+ years of experience.</p>
           <div className="hero-actions">
             <ContactAction className="button button-yellow">Contact us <ArrowRight size={18} /></ContactAction>
-            <ContactAction className="button button-outline">Contact us</ContactAction>
           </div>
         </div>
       </div>
