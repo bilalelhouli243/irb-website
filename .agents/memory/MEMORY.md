@@ -1,1 +1,1 @@
-- [Machinery presentation](machinery-imagery.md) — Keep IRB TIPPERS text-only and list bobcat, tipper and excavator services with an operator.
+- [IRB TIPPERS website](machinery-imagery.md) — Use representative machinery photos, real-project gallery placeholders, three operator-included services and unconfirmed contact placeholders.

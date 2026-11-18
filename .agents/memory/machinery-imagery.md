@@ -3,8 +3,8 @@ name: Machinery presentation
 description: User's current preference for how IRB TIPPERS presents its machinery.
 ---
 
-The IRB TIPPERS website should not include photos. List bobcat, tipper and excavator services, all with an operator. Do not imply dry hire or self-drive.
+Use yellow, blue and white as centralized website colors. Include representative machinery imagery, but keep the work gallery reserved for real IRB TIPPERS projects. Provide a public quote form with optional photos, and leave email and service area as unconfirmed placeholders. Offer bobcat, tipper and excavator services with an operator; do not imply dry hire or self-drive.
 
-**Why:** The user asked for text-only site copy and confirmed all three service offerings.
+**Why:** The user’s latest website brief supersedes their earlier text-only direction and asks for photos, a public quote form and centralized branding colors.
 
-**How to apply:** Keep imagery out of the site; use unbranded bobcat, tipper and excavator wording, and clarify that an operator is included.
+**How to apply:** Use representative, unbranded machinery imagery for presentation; never label it as completed customer work. Keep the project gallery as placeholders until actual project photos are supplied. Keep contact details factual and state that all machinery hire includes an operator.

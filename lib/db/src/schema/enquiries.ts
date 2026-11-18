@@ -11,6 +11,7 @@ export const enquiriesTable = pgTable("enquiries", {
   service: text("service").notNull(),
   description: text("description").notNull(),
   preferredDate: text("preferred_date"),
+  photoPath: text("photo_path"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

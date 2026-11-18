@@ -36,4 +36,9 @@ export interface EnquiryInput {
   description: string;
   /** @maxLength 30 */
   preferredDate?: string;
+  /**
+     * Private object path of the optional uploaded job photo.
+     * @maxLength 200
+     */
+  photoPath?: string;
 }

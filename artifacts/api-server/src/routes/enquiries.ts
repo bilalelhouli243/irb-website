@@ -23,6 +23,10 @@ router.post("/enquiries", async (req, res): Promise<void> => {
     res.status(400).json({ error: "Please enter a valid phone number." });
     return;
   }
+  if (parsed.data.photoPath && !/^\/objects\/uploads\/[0-9a-f-]{36}$/i.test(parsed.data.photoPath)) {
+    res.status(400).json({ error: "Please upload a valid job photo." });
+    return;
+  }
   try {
     const [enquiry] = await db.insert(enquiriesTable).values(parsed.data).returning({ id: enquiriesTable.id });
     res.status(201).json(CreateEnquiryResponse.parse({

@@ -1,312 +1,257 @@
-import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, Menu, X, Truck, Shovel, HardHat } from "lucide-react";
+import { useState } from "react";
+import { useCreateEnquiry, useRequestUploadUrl } from "@workspace/api-client-react";
+import { ArrowDown, ArrowRight, Check, ChevronDown, HardHat, Menu, Phone, Shovel, Truck, X } from "lucide-react";
 
+const PHONE = "0410 935 061";
 const PHONE_LINK = "tel:+61410935061";
-const PHONE_DISPLAY = "0410 935 061";
+const services = [
+  {
+    number: "01",
+    title: "Bobcat hire\nwith operator",
+    description: "Excavation, site preparation, levelling, landscaping, soil removal and general earthmoving. The operator manages the machine and material movements on site.",
+    icon: Shovel,
+  },
+  {
+    number: "02",
+    title: "Tandem tipper hire\nwith operator",
+    description: "Operator-included transport and removal for soil, dirt, gravel, rubble and other general materials, including spoil cart-away and site deliveries.",
+    icon: Truck,
+  },
+  {
+    number: "03",
+    title: "Excavation &\nsite preparation",
+    description: "Excavation, site clearing, ground preparation and levelling for residential, commercial and construction projects. Tell us about access and the work planned.",
+    icon: HardHat,
+  },
+];
 
-function useReveal() {
-  useEffect(() => {
-    const els = document.querySelectorAll(".reveal");
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
-      { threshold: 0.15 },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-}
+const galleryItems = ["Bobcat work", "Tandem tipper", "Site preparation"];
 
-function Nav() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const f = () => setScrolled(window.scrollY > 40);
-    f();
-    window.addEventListener("scroll", f, { passive: true });
-    return () => window.removeEventListener("scroll", f);
-  }, []);
-  const links = [["#crew", "The setup"], ["#jobs", "Jobs"], ["#process", "How it works"], ["#faq", "Questions"]];
+function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const links = [
+    ["#home", "Home"],
+    ["#services", "Services"],
+    ["#about", "About"],
+    ["#work", "Our work"],
+    ["#contact", "Contact"],
+  ];
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open ? "bg-secondary/95 backdrop-blur" : "bg-transparent"}`}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 text-secondary-foreground">
-        <a href="#top" className="flex items-center gap-2" data-testid="link-home">
-          <span className="grid h-9 w-9 place-items-center bg-primary font-display text-sm">IRB</span>
-          <span className="font-display text-lg tracking-tight">Tippers</span>
+    <header className="site-header">
+      <div className="nav-wrap">
+        <a href="#home" className="brand" aria-label="IRB Tippers home">
+          <span className="brand-mark">IRB</span>
+          <span className="brand-name">TIPPERS</span>
         </a>
-        <nav className="hidden items-center gap-8 text-sm font-semibold md:flex">
-          {links.map(([h, l]) => (
-            <a key={h} href={h} className="opacity-80 transition hover:text-accent hover:opacity-100" data-testid={`link-nav-${h.slice(1)}`}>{l}</a>
-          ))}
-          <a href={PHONE_LINK} className="group inline-flex items-center gap-2 bg-accent px-4 py-2.5 font-bold text-accent-foreground transition hover:bg-primary hover:text-primary-foreground" data-testid="link-nav-quote">
-            Call for a quote <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-          </a>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {links.map(([href, label]) => <a href={href} key={href}>{label}</a>)}
+          <a href="#quote" className="nav-quote">Request a quote <ArrowRight size={15} /></a>
         </nav>
-        <button className="md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)} data-testid="button-menu">
-          {open ? <X /> : <Menu />}
+        <button className="menu-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? <X /> : <Menu />}
         </button>
       </div>
-      {open && (
-        <nav className="flex flex-col gap-1 px-5 pb-6 text-secondary-foreground md:hidden">
-          {links.map(([h, l]) => (
-            <a key={h} href={h} onClick={() => setOpen(false)} className="border-b border-white/10 py-3 font-display text-xl">{l}</a>
-          ))}
-          <a href={PHONE_LINK} onClick={() => setOpen(false)} className="border-b border-white/10 py-3 font-display text-xl">Call for a quote</a>
-        </nav>
-      )}
+      {menuOpen && <nav className="mobile-nav" aria-label="Mobile navigation">
+        {links.map(([href, label]) => <a href={href} key={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
+        <a href="#quote" onClick={() => setMenuOpen(false)}>Request a quote <ArrowRight size={16} /></a>
+      </nav>}
     </header>
   );
 }
 
 function Hero() {
   return (
-    <section id="top" className="relative min-h-[100dvh] overflow-hidden bg-secondary text-secondary-foreground">
-      <div className="relative mx-auto flex min-h-[100dvh] max-w-7xl flex-col justify-end px-5 pb-16 pt-32">
-        <p className="rise font-mono text-xs uppercase tracking-[0.3em] text-accent">Bobcat + tipper + excavator / operated hire</p>
-        <h1 className="rise mt-5 font-display text-[clamp(3rem,11vw,9.5rem)] leading-[0.85]" style={{ animationDelay: ".1s" }}>
-          We bring<br />the machines.<br /><span className="text-primary">And the driver.</span>
-        </h1>
-        <div className="rise mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between" style={{ animationDelay: ".25s" }}>
-          <p className="max-w-lg text-lg leading-relaxed text-secondary-foreground/85">
-            IRB TIPPERS provides operator-included bobcat, tipper and excavator hire for homeowners, landscapers and builders. Call to discuss the right equipment for your job. No dry hire or self-drive.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a href={PHONE_LINK} className="group inline-flex items-center gap-3 bg-primary px-7 py-4 text-lg font-bold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-accent hover:text-accent-foreground" data-testid="link-hero-quote">
-              Call for a quote <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
-            </a>
+    <section className="hero" id="home">
+      <div className="hero-photo" role="img" aria-label="Excavation and earthmoving equipment at work" />
+      <div className="hero-shade" />
+      <div className="hero-inner">
+        <p className="eyebrow hero-eyebrow"><span /> Australian operator-included hire</p>
+            <h1>IRB TIPPERS –<br /><em>Professional</em><br />excavation &amp;<br />earthmoving</h1>
+        <div className="hero-bottom">
+          <p>Reliable bobcat and tandem tipper hire with experienced operators for residential, commercial and construction projects.</p>
+          <div className="hero-actions">
+            <a href="#quote" className="button button-yellow">Request a quote <ArrowRight size={18} /></a>
+            <a href="#contact" className="button button-outline">Contact us</a>
           </div>
         </div>
       </div>
+      <a href="#services" className="scroll-cue"><span>Scroll to explore</span><ArrowDown size={17} /></a>
+      <div className="hero-caption">REPRESENTATIVE MACHINERY IMAGE · BOBCAT · TANDEM TIPPER</div>
     </section>
   );
 }
 
-function Marquee() {
-  const words = ["Dig", "Clear", "Level", "Load", "Cart away", "Deliver", "Backfill", "Spread"];
-  const row = [...words, ...words];
+function Services() {
   return (
-    <div className="overflow-hidden border-y-4 border-secondary bg-accent py-4 text-accent-foreground" aria-hidden>
-      <div className="marquee flex w-max gap-10 whitespace-nowrap font-display text-3xl">
-        {[...row, ...row].map((w, i) => (
-          <span key={i} className="flex items-center gap-10">{w}<span className="h-3 w-3 rotate-45 bg-primary" /></span>
+    <section className="section services-section" id="services">
+      <div className="section-head">
+        <div><p className="eyebrow">What we do</p><h2>Right machine.<br /><span>Right for the job.</span></h2></div>
+        <p className="section-intro">Hire the equipment with an operator included. Tell us what the site needs and we can discuss a practical fit.</p>
+      </div>
+      <div className="service-list">
+        {services.map(({ number, title, description, icon: Icon }) => (
+          <article className="service-row" key={number}>
+            <span className="service-number">{number}</span>
+            <img className={`service-photo service-photo-${number}`} src="/images/machinery-pair.jpg" alt="Representative bobcat and tipper machinery" loading="lazy" />
+            <div className="service-title-wrap"><Icon className="service-icon" strokeWidth={1.5} /><h3>{title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3></div>
+            <p>{description}</p>
+            <a href="#quote" className="service-arrow" aria-label={`Request a quote for ${title.replace("\n", " ")}`}><ArrowRight size={19} /></a>
+          </article>
         ))}
       </div>
-    </div>
+      <div className="operator-note"><span className="note-line" /><p><strong>Operator included.</strong> Every hire is supplied with an experienced operator. No dry hire or self-drive.</p></div>
+    </section>
   );
 }
 
-function Crew() {
-  const items = [
-    { icon: HardHat, k: "01", t: "The operator", d: "A driver who runs the gear on your site, so you are not learning a machine on your own block or paying for one sitting idle." },
-    { icon: Shovel, k: "02", t: "The bobcat", d: "Operator-run bobcat work for clearing, moving material and preparing a site." },
-    { icon: Truck, k: "03", t: "The tipper", d: "Cart-away for spoil and delivery of materials needed for the job." },
-    { icon: Shovel, k: "04", t: "The excavator", d: "An operator-run excavator for digging, trenching, site preparation and moving earth." },
-  ];
+function About() {
   return (
-    <section id="crew" className="bg-background py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-5">
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="reveal md:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">The setup</p>
-            <h2 className="mt-4 font-display text-5xl leading-[0.9] md:text-7xl">Three machines.<br />One operator.</h2>
-            <p className="mt-6 max-w-md text-lg text-muted-foreground">Hire the equipment with an operator included. We match the bobcat, tipper and excavator to the work your site needs.</p>
-            <div className="mt-10 border-l-4 border-primary bg-card p-6">
-              <p className="font-display text-xl">Not offered</p>
-              <ul className="mt-3 space-y-2 text-muted-foreground">
-                <li className="flex gap-2"><X className="mt-1 h-4 w-4 text-primary" />Dry hire of machinery</li>
-                <li className="flex gap-2"><X className="mt-1 h-4 w-4 text-primary" />Self-drive hire without our operator</li>
-              </ul>
-            </div>
-          </div>
-          <div className="md:col-span-7">
-            {items.map((it, i) => (
-              <div key={it.k} className="reveal group flex gap-6 border-t-2 border-secondary py-8 transition hover:bg-card md:px-6" style={{ transitionDelay: `${i * 0.1}s` }} data-testid={`card-crew-${it.k}`}>
-                <span className="font-mono text-sm text-primary">{it.k}</span>
-                <div className="flex-1">
-                  <h3 className="flex items-center gap-3 font-display text-2xl md:text-3xl"><it.icon className="h-7 w-7 text-primary transition group-hover:-rotate-12" />{it.t}</h3>
-                  <p className="mt-3 max-w-lg text-muted-foreground">{it.d}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+    <section className="about-section" id="about">
+      <div className="about-image" role="img" aria-label="Bobcat prepared for an earthmoving job" />
+      <div className="about-copy">
+        <p className="eyebrow">A straightforward approach</p>
+        <h2>Clear answers.<br /><span>Solid work.</span></h2>
+        <p>IRB TIPPERS provides bobcat, tandem tipper and excavation services for residential, commercial and construction projects. All machinery hire includes an operator.</p>
+        <p>We focus on reliable service, clear communication and quality workmanship, with the aim of leaving customers satisfied with the work.</p>
+        <p>Tell us what needs doing, where the job is and what access is like. We’ll talk through the work and the equipment that may suit.</p>
+        <a href="#contact" className="text-link">Contact us <ArrowRight size={17} /></a>
+        <div className="about-details">
+          <div><span>Service area</span><strong>To be confirmed</strong></div>
+          <div><span>Enquiries</span><strong><a href={PHONE_LINK}>{PHONE}</a></strong></div>
         </div>
       </div>
     </section>
   );
 }
 
-function Split() {
+function Gallery() {
   return (
-    <section className="bg-secondary py-20 text-secondary-foreground md:py-28">
-      <div className="mx-auto max-w-7xl px-5">
-        <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">One coordinated crew</p>
-        <h2 className="mt-5 max-w-5xl font-display text-5xl leading-[0.95] md:text-8xl">
-          Bobcat.<br />Tipper.<br />Excavator.<br /><span className="text-primary">One operator.</span>
-        </h2>
-        <p className="mt-7 max-w-xl text-lg leading-relaxed text-secondary-foreground/75">
-          Operator-included bobcat, tipper and excavator hire, matched to your job.
-        </p>
+    <section className="section work-section" id="work">
+      <div className="section-head work-head">
+        <div><p className="eyebrow">Work gallery</p><h2>Work in progress.<br /><span>Real projects soon.</span></h2></div>
+        <p className="section-intro">Project photography will be added here. The spaces below are reserved for actual IRB TIPPERS jobs.</p>
       </div>
+      <div className="gallery-grid">
+        {galleryItems.map((item, index) => (
+          <figure className={`gallery-item gallery-item-${index + 1}`} key={item}>
+            <div className="gallery-placeholder"><span>PROJECT PHOTO</span><strong>Photography<br />coming soon</strong></div>
+            <figcaption><span>0{index + 1}</span>{item}<ArrowRight size={17} /></figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="gallery-disclaimer">These image areas are placeholders, not examples of completed IRB TIPPERS projects.</p>
     </section>
   );
 }
 
-function Jobs() {
-  const jobs = [
-    ["Bobcat work", "Site clearing, moving material and preparing areas with an operator-run bobcat."],
-    ["Site clearing", "Rubble, overgrowth, old garden beds and general mess loaded out."],
-    ["Excavation", "Footings, trenches, garden cut-outs and general digging with an operator-run excavator."],
-    ["Levelling", "Cutting and filling to get a block or yard ready for the next trade."],
-    ["Spoil removal", "Dug material loaded into the tipper and carted away."],
-    ["Material delivery", "Soil, sand, mulch or gravel brought in and spread where it is needed."],
-    ["Driveway and slab prep", "Base excavation and spreading before concreters or pavers arrive."],
-  ];
-  const who = [
-    ["Homeowners", "A backyard reno, a new shed pad or a yard that needs clearing. Explain it in plain words and we will work out what is involved."],
-    ["Landscapers", "Bulk digging and material moves handled, so your team stays on the finish work."],
-    ["Builders", "Site prep and cart-away around your schedule, with an operator who works to the plan."],
-  ];
-  return (
-    <section id="jobs" className="bg-background py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-5">
-        <div className="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h2 className="font-display text-5xl leading-[0.9] md:text-7xl">The kind of<br />work we do</h2>
-          <p className="max-w-sm text-muted-foreground">Not sure your job fits? Give us a call and describe what you need. If it is not a good match, we will say so.</p>
-        </div>
-        <div className="mt-14 grid gap-px border-2 border-secondary bg-secondary sm:grid-cols-2 lg:grid-cols-3">
-          {jobs.map(([t, d], i) => (
-            <a href="#quote" key={t} className="reveal group relative bg-background p-8 transition-colors duration-300 hover:bg-primary hover:text-primary-foreground" style={{ transitionDelay: `${(i % 3) * 0.08}s` }} data-testid={`card-job-${i}`}>
-              <span className="font-mono text-xs opacity-60">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-8 font-display text-2xl">{t}</h3>
-              <p className="mt-2 text-sm opacity-75">{d}</p>
-              <ArrowUpRight className="absolute right-6 top-6 h-5 w-5 opacity-0 transition group-hover:opacity-100" />
-            </a>
-          ))}
-        </div>
-        <div className="mt-24 grid gap-10 md:grid-cols-[1fr_2fr]">
-          <div className="reveal">
-            <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">Who it is for</p>
-            <h3 className="mt-6 font-display text-4xl leading-tight md:text-5xl">Homeowners.<br />Landscapers.<br />Builders.</h3>
-          </div>
-          <div className="flex flex-col justify-center">
-            {who.map(([t, d], i) => (
-              <div key={t} className="reveal grid gap-2 border-b border-border py-8 md:grid-cols-[220px_1fr]" style={{ transitionDelay: `${i * 0.1}s` }}>
-                <h3 className="font-display text-3xl text-primary">{t}</h3>
-                <p className="text-lg text-muted-foreground">{d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+function QuoteForm() {
+  const createEnquiry = useCreateEnquiry();
+  const requestUploadUrl = useRequestUploadUrl();
+  const [successReference, setSuccessReference] = useState("");
+  const [formError, setFormError] = useState("");
+  const [selectedService, setSelectedService] = useState("");
+  const [photo, setPhoto] = useState<File | null>(null);
 
-function Process() {
-  const steps = [
-    ["Give us a call", "Tell us the suburb, the job and anything about access."],
-    ["Talk through the job", "We will discuss what needs doing and answer your questions."],
-    ["Quote and timing", "Once we understand the job, you get a quote and we agree on a day together."],
-    ["We turn up ready", "The agreed equipment and operator arrive ready to get to work."],
-  ];
-  return (
-    <section id="process" className="relative bg-secondary py-24 text-secondary-foreground md:py-32">
-      <div className="hazard absolute inset-x-0 top-0 h-3" />
-      <div className="mx-auto max-w-7xl px-5">
-        <h2 className="reveal font-display text-5xl leading-[0.9] md:text-7xl">From enquiry<br /><span className="text-accent">to dirt moving</span></h2>
-        <ol className="mt-16 grid gap-10 md:grid-cols-4">
-          {steps.map(([t, d], i) => (
-            <li key={t} className="reveal group" style={{ transitionDelay: `${i * 0.1}s` }}>
-              <div className="flex items-center gap-3">
-                <span className="grid h-12 w-12 place-items-center border-2 border-accent font-display text-accent transition group-hover:bg-accent group-hover:text-accent-foreground">{i + 1}</span>
-                <span className="h-px flex-1 bg-secondary-foreground/20" />
-              </div>
-              <h3 className="mt-6 font-display text-xl">{t}</h3>
-              <p className="mt-2 text-secondary-foreground/70">{d}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
+  async function submitEnquiry(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setFormError("");
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    const data = {
+      name: String(values.get("name") || "").trim(),
+      phone: String(values.get("phone") || "").trim(),
+      email: String(values.get("email") || "").trim() || undefined,
+      suburb: String(values.get("suburb") || "").trim(),
+      service: String(values.get("service") || "").trim(),
+      description: String(values.get("description") || "").trim(),
+      preferredDate: String(values.get("preferredDate") || "").trim() || undefined,
+    };
+    try {
+      let photoPath: string | undefined;
+      if (photo) {
+        const upload = await requestUploadUrl.mutateAsync({
+          data: { name: photo.name, size: photo.size, contentType: photo.type as "image/jpeg" | "image/png" | "image/webp" },
+        });
+        const uploaded = await fetch(upload.uploadURL, {
+          method: "PUT",
+          headers: { "Content-Type": photo.type },
+          body: photo,
+        });
+        if (!uploaded.ok) throw new Error("Photo upload failed.");
+        photoPath = upload.objectPath;
+      }
+      const receipt = await createEnquiry.mutateAsync({ data: { ...data, photoPath } });
+      setSuccessReference(receipt.reference);
+      form.reset();
+      setSelectedService("");
+      setPhoto(null);
+    } catch {
+      setFormError(`We couldn’t send your request just now. Please try again, or call us on ${PHONE}.`);
+    }
+  }
 
-function Faq() {
-  const qs = [
-    ["What equipment can I book?", "IRB TIPPERS offers bobcat, tipper and excavator hire with an operator. Call to discuss the right combination for your job. No dry hire or self-drive."],
-    ["What areas do you cover?", "Our service area has not been published yet. Call us with your suburb and we will let you know whether we can reach you."],
-    ["How much does it cost?", "Every job is different, so we quote once we understand the work, access and what needs to be carted away or brought in."],
-    ["What should I have ready when I call?", "Tell us what needs doing, roughly how big the area is, how the machines get in, and whether material is coming in or going out."],
-    ["Does calling book a date?", "No. We will discuss the job and quote first, then agree on timing together."],
-  ];
   return (
-    <section id="faq" className="bg-background py-24 md:py-32">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-[1fr_2fr]">
-        <h2 className="reveal font-display text-5xl leading-[0.9] md:text-6xl">Straight<br />answers</h2>
-        <div>
-          {qs.map(([q, a], i) => (
-            <details key={q} className="reveal group border-b-2 border-secondary py-6" data-testid={`faq-${i}`}>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-bold transition hover:text-primary">
-                {q}
-                <span className="grid h-8 w-8 shrink-0 place-items-center bg-secondary text-secondary-foreground transition group-open:rotate-45 group-open:bg-primary">+</span>
-              </summary>
-              <p className="mt-4 max-w-2xl text-muted-foreground">{a}</p>
-            </details>
-          ))}
+    <section className="quote-section" id="quote">
+      <div className="quote-intro">
+        <p className="eyebrow">Quote request</p>
+        <h2>Tell us what<br />you’re <em>working on.</em></h2>
+        <p>Share a few details and we’ll be in touch to talk through the job.</p>
+        <div className="quote-phone"><span>Prefer to talk?</span><a href={PHONE_LINK}><Phone size={16} /> {PHONE}</a></div>
+      </div>
+      <form className="quote-form" onSubmit={submitEnquiry}>
+        {successReference && <div className="form-success" role="status"><Check size={20} /><div><strong>Request received.</strong><span>Reference: {successReference}. We’ll be in touch to discuss your job.</span></div><button type="button" aria-label="Dismiss success message" onClick={() => setSuccessReference("")}><X size={17} /></button></div>}
+        {formError && <div className="form-error" role="alert">{formError}</div>}
+        <div className="form-row">
+          <label>Your name<input name="name" type="text" autoComplete="name" placeholder="Name" minLength={2} maxLength={120} required data-testid="input-name" /></label>
+          <label>Phone<input name="phone" type="tel" autoComplete="tel" placeholder="0412 345 678" minLength={8} maxLength={30} required data-testid="input-phone" /></label>
         </div>
-      </div>
-    </section>
-  );
-}
-
-function Quote() {
-  return (
-    <section id="quote" className="relative overflow-hidden bg-primary py-24 text-primary-foreground md:py-32">
-      <div className="mx-auto max-w-7xl px-5">
-        <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">Call for a quote</p>
-        <h2 className="mt-4 max-w-5xl font-display text-5xl leading-[0.9] md:text-8xl">Call for a quote.</h2>
-        <p className="mt-6 max-w-xl text-lg text-primary-foreground/85">
-          Call IRB TIPPERS to discuss bobcat, tipper and excavator hire for your job.
-        </p>
-        <a href={PHONE_LINK} className="mt-10 inline-flex items-center gap-3 bg-secondary px-7 py-4 text-lg font-bold text-secondary-foreground transition hover:-translate-y-0.5 hover:bg-accent hover:text-accent-foreground" data-testid="link-call-for-quote">
-          Call for a quote <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
-        </a>
-        <p className="mt-4 font-mono text-lg tracking-wider">{PHONE_DISPLAY}</p>
-      </div>
+        <div className="form-row">
+          <label>Email <span className="optional">Optional</span><input name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} data-testid="input-email" /></label>
+          <label>Job location<input name="suburb" type="text" autoComplete="address-level2" placeholder="Suburb or site address" minLength={2} maxLength={150} required data-testid="input-location" /></label>
+        </div>
+        <div className="form-row">
+          <label>Service required
+            <span className="select-wrap"><select name="service" value={selectedService} onChange={(event) => setSelectedService(event.target.value)} required data-testid="select-service">
+              <option value="" disabled>Select a service</option>
+              <option>Bobcat hire with operator</option>
+              <option>Tandem tipper hire with operator</option>
+              <option>Excavation and site preparation</option>
+              <option>Not sure — let’s discuss</option>
+            </select><ChevronDown size={16} /></span>
+          </label>
+          <label>Preferred date <span className="optional">Optional</span><input name="preferredDate" type="date" data-testid="input-preferred-date" /></label>
+        </div>
+        <label>Tell us about the job<textarea name="description" placeholder="What needs doing? Include access details or materials to move if you know them." minLength={10} maxLength={5000} rows={4} required data-testid="input-description" /></label>
+        <label className="upload-field">Add a photo <span className="optional">Optional · JPG, PNG or WebP · up to 8 MB</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => {
+          const file = event.target.files?.[0] ?? null;
+          if (file && (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 8 * 1024 * 1024)) {
+            setFormError("Choose a JPG, PNG or WebP photo under 8 MB.");
+            event.target.value = "";
+            setPhoto(null);
+            return;
+          }
+          setFormError("");
+          setPhoto(file);
+        }} data-testid="input-photo-upload" /><span className="upload-hint">{photo ? `Selected: ${photo.name}` : "Optional site photo to help us understand the job."}</span></label>
+        <div className="form-submit-row"><p>We’ll only use these details to respond to your enquiry.</p><button className="button button-blue" type="submit" disabled={createEnquiry.isPending || requestUploadUrl.isPending} data-testid="button-submit-enquiry">{createEnquiry.isPending || requestUploadUrl.isPending ? "Sending request…" : "Submit enquiry"} <ArrowRight size={17} /></button></div>
+      </form>
     </section>
   );
 }
 
 function Footer() {
   return (
-    <footer className="bg-secondary py-14 text-secondary-foreground">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="font-display text-[clamp(3rem,10vw,7rem)] leading-none">IRB <span className="text-primary">Tippers</span></p>
-          <p className="mt-3 text-secondary-foreground/70">Bobcat, tipper and excavator hire with an operator.</p>
-        </div>
-        <div className="text-sm text-secondary-foreground/70">
-          <a href={PHONE_LINK} className="font-bold text-accent hover:underline" data-testid="link-footer-quote">Call for a quote: {PHONE_DISPLAY}</a>
-          <p className="mt-2">&copy; {new Date().getFullYear()} IRB TIPPERS</p>
-        </div>
+    <footer className="footer" id="contact">
+      <div className="footer-main">
+        <div><a className="footer-brand" href="#home">IRB <span>TIPPERS</span></a><p>Professional excavation &amp; earthmoving.</p></div>
+        <div className="footer-contact"><span>Get in touch</span><a href={PHONE_LINK}>{PHONE}</a><button className="email-placeholder" type="button" disabled aria-label="Email contact, address to be confirmed" data-testid="button-email-placeholder">Email · To be confirmed</button><span>Service area <strong>To be confirmed</strong></span></div>
+        <a className="footer-cta" href="#quote">Request a quote <ArrowRight size={18} /></a>
       </div>
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} IRB TIPPERS</span><a href="#home">Back to top ↑</a></div>
     </footer>
   );
 }
 
 export default function Home() {
-  useReveal();
-  return (
-    <main>
-      <Nav />
-      <Hero />
-      <Marquee />
-      <Crew />
-      <Split />
-      <Jobs />
-      <Process />
-      <Faq />
-      <Quote />
-      <Footer />
-    </main>
-  );
+  return <main><Header /><Hero /><Services /><About /><Gallery /><QuoteForm /><Footer /></main>;
 }

@@ -9,3 +9,6 @@
 export * from './enquiryInput';
 export * from './enquiryReceipt';
 export * from './healthStatus';
+export * from './uploadUrlRequest';
+export * from './uploadUrlRequestContentType';
+export * from './uploadUrlResponse';

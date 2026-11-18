@@ -30,6 +30,8 @@ export const createEnquiryBodyDescriptionMax = 5000;
 
 export const createEnquiryBodyPreferredDateMax = 30;
 
+export const createEnquiryBodyPhotoPathMax = 200;
+
 
 
 export const CreateEnquiryBody = zod.object({
@@ -39,12 +41,34 @@ export const CreateEnquiryBody = zod.object({
   "suburb": zod.string().min(createEnquiryBodySuburbMin).max(createEnquiryBodySuburbMax),
   "service": zod.string().min(createEnquiryBodyServiceMin).max(createEnquiryBodyServiceMax),
   "description": zod.string().min(createEnquiryBodyDescriptionMin).max(createEnquiryBodyDescriptionMax),
-  "preferredDate": zod.string().max(createEnquiryBodyPreferredDateMax).optional()
+  "preferredDate": zod.string().max(createEnquiryBodyPreferredDateMax).optional(),
+  "photoPath": zod.string().max(createEnquiryBodyPhotoPathMax).optional().describe('Private object path of the optional uploaded job photo.')
 })
 
 export const CreateEnquiryResponse = zod.object({
   "reference": zod.string(),
   "message": zod.string()
+})
+
+
+/**
+ * @summary Request a quote photo upload URL
+ */
+export const requestUploadUrlBodyNameMax = 180;
+
+export const requestUploadUrlBodySizeMax = 8388608;
+
+
+
+export const RequestUploadUrlBody = zod.object({
+  "name": zod.string().min(1).max(requestUploadUrlBodyNameMax),
+  "size": zod.number().int().min(1).max(requestUploadUrlBodySizeMax),
+  "contentType": zod.enum(['image/jpeg', 'image/png', 'image/webp'])
+})
+
+export const RequestUploadUrlResponse = zod.object({
+  "uploadURL": zod.string().url(),
+  "objectPath": zod.string()
 })
 
 

@@ -30,6 +30,25 @@ paths:
                 $ref: "#/components/schemas/EnquiryReceipt"
         "400":
           description: Invalid enquiry
+  /storage/uploads/request-url:
+    post:
+      operationId: requestUploadUrl
+      summary: Request a quote photo upload URL
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UploadUrlRequest"
+      responses:
+        "200":
+          description: Presigned upload URL generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadUrlResponse"
+        "400":
+          description: Invalid upload metadata
   /healthz:
     get:
       operationId: healthCheck
@@ -75,6 +94,34 @@ components:
         preferredDate:
           type: string
           maxLength: 30
+        photoPath:
+          type: string
+          maxLength: 200
+          description: Private object path of the optional uploaded job photo.
+    UploadUrlRequest:
+      type: object
+      required: [name, size, contentType]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 180
+        size:
+          type: integer
+          minimum: 1
+          maximum: 8388608
+        contentType:
+          type: string
+          enum: [image/jpeg, image/png, image/webp]
+    UploadUrlResponse:
+      type: object
+      required: [uploadURL, objectPath]
+      properties:
+        uploadURL:
+          type: string
+          format: uri
+        objectPath:
+          type: string
     EnquiryReceipt:
       type: object
       required: [reference, message]

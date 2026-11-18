@@ -1,6 +1,6 @@
 # IRB TIPPERS
 
-Website for bobcat, tipper and excavator hire with an operator, and a call-for-quote contact button.
+Professional, photo-led website for operator-included bobcat, tandem tipper, and excavation services, with a public quote form.
 
 ## Run & Operate
 
@@ -37,8 +37,11 @@ _Describe the high-level user-facing capabilities of this app once they exist._
 - Business name is IRB TIPPERS.
 - Offer the service with an operator and machinery, not dry hire or self-drive rental.
 - Offer all three services: bobcat, tipper and excavator hire with an operator; do not imply dry or self-drive hire.
-- Call-for-a-quote button phone number: 0410 935 061.
-- Service area has not been supplied; do not invent it.
+- Use yellow, blue and white as centralized website colors.
+- Machinery images are representative only; keep the work gallery reserved for real IRB TIPPERS projects.
+- Public quote form supports optional job photos.
+- Business phone number: 0410 935 061.
+- Email and service area have not been supplied; do not invent them.
 
 ## Gotchas
 
