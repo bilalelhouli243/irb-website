@@ -7,7 +7,7 @@ const PHONE_LINK = "tel:+61410935061";
 const services = [
   {
     number: "01",
-    title: "Bobcat / Posi-Track\nservice with operator",
+    title: "Posi-Track & Bobcat\nservice with operator",
     description: "Smudge bar operator with over 15 years of experience carrying out Bobcat and Posi-Track excavation, site preparation, levelling, landscaping, soil removal and general earthmoving.",
     icon: Shovel,
   },
@@ -67,7 +67,7 @@ function Hero() {
         <p className="eyebrow hero-eyebrow"><span /> Australian operator-provided services</p>
             <h1>IRB TIPPERS –<br /><em>Professional</em><br />excavation &amp;<br />earthmoving</h1>
         <div className="hero-bottom">
-          <p>Posi-Track, 1.7T excavator and tandem tipper services, carried out by a professional machine operator with over 15 years of experience.</p>
+          <p>Posi-Track, Bobcat, 1.7T excavator and tandem tipper services, carried out by a professional machine operator with over 15 years of experience.</p>
           <div className="hero-actions">
             <a href="#quote" className="button button-yellow">Request a quote <ArrowRight size={18} /></a>
             <a href="#contact" className="button button-outline">Contact us</a>
@@ -85,7 +85,7 @@ function Services() {
     <section className="section services-section" id="services">
       <div className="section-head">
         <div><p className="eyebrow">What we do</p><h2>Right machine.<br /><span>Right for the job.</span></h2></div>
-        <p className="section-intro">Posi-Track, 1.7T excavator and tandem tipper services are provided with a professional operator. Tell us what the site needs and we can discuss a practical fit.</p>
+        <p className="section-intro">Posi-Track, Bobcat, 1.7T excavator and tandem tipper services are provided with a professional operator. Tell us what the site needs and we can discuss a practical fit.</p>
       </div>
       <div className="service-list">
         {services.map(({ number, title, description, icon: Icon }) => (
@@ -110,7 +110,7 @@ function About() {
       <div className="about-copy">
         <p className="eyebrow">A straightforward approach</p>
         <h2>Clear answers.<br /><span>Solid work.</span></h2>
-        <p>IRB TIPPERS provides Posi-Track, 1.7T excavator, tandem tipper and site preparation services for residential, commercial and construction projects. The services are carried out by a professional machine operator with over 15 years of experience.</p>
+        <p>IRB TIPPERS provides Posi-Track, Bobcat smudge bar, 1.7T excavator, tandem tipper and site preparation services for residential, commercial and construction projects. The services are carried out by a professional machine operator with over 15 years of experience.</p>
         <p>We focus on reliable service, clear communication and quality workmanship, with the aim of leaving customers satisfied with the work.</p>
         <p>Tell us what needs doing, where the job is and what access is like. We’ll talk through the work and the equipment that may suit.</p>
         <a href="#contact" className="text-link">Contact us <ArrowRight size={17} /></a>
@@ -213,6 +213,7 @@ function QuoteForm() {
             <span className="select-wrap"><select name="service" value={selectedService} onChange={(event) => setSelectedService(event.target.value)} required data-testid="select-service">
               <option value="" disabled>Select a service</option>
               <option>Posi-Track service with operator</option>
+              <option>Bobcat smudge bar service with operator</option>
               <option>1.7T excavator service with operator</option>
               <option>Tandem tipper service with operator</option>
               <option>Site preparation</option>

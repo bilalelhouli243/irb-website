@@ -3,7 +3,7 @@ name: Machinery presentation
 description: User's current preference for how IRB TIPPERS presents its machinery.
 ---
 
-Use yellow, blue and white as centralized website colors. Include representative machinery imagery, but keep the work gallery reserved for real IRB TIPPERS projects. Provide a public quote form with optional photos, keep the email as an unconfirmed placeholder, and state that the service area is Melbourne. Describe IRB TIPPERS as providing Bobcat/Posi-Track, 1.7T excavator, tipper and site preparation services, not equipment hire. The Bobcat/Posi-Track operator is a smudge bar operator with over 15 years of experience. The 1.7T excavator is for trenching, digging and light excavation jobs.
+Use yellow, blue and white as centralized website colors. Include representative machinery imagery, but keep the work gallery reserved for real IRB TIPPERS projects. Provide a public quote form with optional photos, keep the email as an unconfirmed placeholder, and state that the service area is Melbourne. Describe IRB TIPPERS as providing Posi-Track, Bobcat smudge bar, 1.7T excavator, tipper and site preparation services, not equipment hire. The Bobcat smudge bar operator has over 15 years of experience. The 1.7T excavator is for trenching, digging and light excavation jobs.
 
 The user supplied the IRB TIPPERS logo and asked that it be used as-is, not redesigned.
 
