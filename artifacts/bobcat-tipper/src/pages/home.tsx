@@ -83,7 +83,6 @@ function Services() {
           <h2>Services we offer</h2>
           <div className="services-heading-lines" aria-hidden="true"><span /><span /><span /></div>
         </div>
-        <p className="section-intro">Landscaping for residential, industrial and warehousing sites, plus body corporate clean-ups and maintenance. Concrete pathways and driveways, with all preparation work handled from start to finish. Operator-provided Posi-Track, Bobcat, excavator and tipper services.</p>
       </div>
       <div className="service-list">
         {services.map(({ title, description }) => (
@@ -105,8 +104,8 @@ function Services() {
           <li><span aria-hidden="true" />Body corporate clean-ups and maintenance</li>
           <li><span aria-hidden="true" />Concrete pathways and driveways, including preparation work from start to finish</li>
           <li><span aria-hidden="true" />Efficient bin loading with heavy machinery</li>
+          <li><span aria-hidden="true" />Professional operator provided — 15+ years of experience across all services. Fully insured machinery and public liability. Equipment is not supplied for self-drive.</li>
         </ul>
-        <p className="operator-note"><strong>Professional operator provided.</strong> 15+ years of experience across all services. Fully insured machinery and public liability. Equipment is not supplied for self-drive.</p>
       </div>
     </section>
   );
