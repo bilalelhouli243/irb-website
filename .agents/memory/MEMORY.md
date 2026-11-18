@@ -1,1 +1,1 @@
-- [Machinery presentation](machinery-imagery.md) — IRB TIPPERS is text-only; describe the service as an excavator and truck with operator.
+- [Machinery presentation](machinery-imagery.md) — Keep IRB TIPPERS text-only and list bobcat, tipper and excavator services with an operator.

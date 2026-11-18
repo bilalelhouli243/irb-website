@@ -61,13 +61,13 @@ function Hero() {
   return (
     <section id="top" className="relative min-h-[100dvh] overflow-hidden bg-secondary text-secondary-foreground">
       <div className="relative mx-auto flex min-h-[100dvh] max-w-7xl flex-col justify-end px-5 pb-16 pt-32">
-        <p className="rise font-mono text-xs uppercase tracking-[0.3em] text-accent">Operator + excavator + truck / one booking</p>
+        <p className="rise font-mono text-xs uppercase tracking-[0.3em] text-accent">Bobcat + tipper + excavator / operated hire</p>
         <h1 className="rise mt-5 font-display text-[clamp(3rem,11vw,9.5rem)] leading-[0.85]" style={{ animationDelay: ".1s" }}>
           We bring<br />the machines.<br /><span className="text-primary">And the driver.</span>
         </h1>
         <div className="rise mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between" style={{ animationDelay: ".25s" }}>
           <p className="max-w-lg text-lg leading-relaxed text-secondary-foreground/85">
-            IRB TIPPERS is an earthmoving crew for homeowners, landscapers and builders. You get an operator, an excavator and a truck turning up together. No dry hire. No self-drive. No juggling three bookings.
+            IRB TIPPERS provides operator-included bobcat, tipper and excavator hire for homeowners, landscapers and builders. Call to discuss the right equipment for your job. No dry hire or self-drive.
           </p>
           <div className="flex flex-wrap gap-3">
             <a href={PHONE_LINK} className="group inline-flex items-center gap-3 bg-primary px-7 py-4 text-lg font-bold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-accent hover:text-accent-foreground" data-testid="link-hero-quote">
@@ -97,8 +97,9 @@ function Marquee() {
 function Crew() {
   const items = [
     { icon: HardHat, k: "01", t: "The operator", d: "A driver who runs the gear on your site, so you are not learning a machine on your own block or paying for one sitting idle." },
-    { icon: Shovel, k: "02", t: "The excavator", d: "An operator-run excavator for digging, site preparation and moving earth." },
-    { icon: Truck, k: "03", t: "The truck", d: "Spoil goes straight in the tray and off site. Material for the job can come in the same way." },
+    { icon: Shovel, k: "02", t: "The bobcat", d: "Operator-run bobcat work for clearing, moving material and preparing a site." },
+    { icon: Truck, k: "03", t: "The tipper", d: "Cart-away for spoil and delivery of materials needed for the job." },
+    { icon: Shovel, k: "04", t: "The excavator", d: "An operator-run excavator for digging, trenching, site preparation and moving earth." },
   ];
   return (
     <section id="crew" className="bg-background py-24 md:py-32">
@@ -106,13 +107,13 @@ function Crew() {
         <div className="grid gap-12 md:grid-cols-12">
           <div className="reveal md:col-span-5">
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">The setup</p>
-            <h2 className="mt-4 font-display text-5xl leading-[0.9] md:text-7xl">Three parts.<br />One crew.</h2>
-            <p className="mt-6 max-w-md text-lg text-muted-foreground">This is not equipment rental. We do not hand over keys. Every booking is the full combination, working as one unit from first bucket to last load out.</p>
+            <h2 className="mt-4 font-display text-5xl leading-[0.9] md:text-7xl">Three machines.<br />One operator.</h2>
+            <p className="mt-6 max-w-md text-lg text-muted-foreground">Hire the equipment with an operator included. We match the bobcat, tipper and excavator to the work your site needs.</p>
             <div className="mt-10 border-l-4 border-primary bg-card p-6">
               <p className="font-display text-xl">Not offered</p>
               <ul className="mt-3 space-y-2 text-muted-foreground">
                 <li className="flex gap-2"><X className="mt-1 h-4 w-4 text-primary" />Dry hire of machinery</li>
-                <li className="flex gap-2"><X className="mt-1 h-4 w-4 text-primary" />Self-drive or wet hire without our operator</li>
+                <li className="flex gap-2"><X className="mt-1 h-4 w-4 text-primary" />Self-drive hire without our operator</li>
               </ul>
             </div>
           </div>
@@ -139,10 +140,10 @@ function Split() {
       <div className="mx-auto max-w-7xl px-5">
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">One coordinated crew</p>
         <h2 className="mt-5 max-w-5xl font-display text-5xl leading-[0.95] md:text-8xl">
-          Excavator.<br />Truck.<br /><span className="text-primary">One operator.</span>
+          Bobcat.<br />Tipper.<br />Excavator.<br /><span className="text-primary">One operator.</span>
         </h2>
         <p className="mt-7 max-w-xl text-lg leading-relaxed text-secondary-foreground/75">
-          We bring the right machines and the person to run them, so the work and cart-away happen together.
+          Operator-included bobcat, tipper and excavator hire, matched to your job.
         </p>
       </div>
     </section>
@@ -151,8 +152,9 @@ function Split() {
 
 function Jobs() {
   const jobs = [
+    ["Bobcat work", "Site clearing, moving material and preparing areas with an operator-run bobcat."],
     ["Site clearing", "Rubble, overgrowth, old garden beds and general mess loaded out."],
-    ["Excavator and excavation", "Footings, trenches, garden cut-outs and general digging with an operator-run excavator."],
+    ["Excavation", "Footings, trenches, garden cut-outs and general digging with an operator-run excavator."],
     ["Levelling", "Cutting and filling to get a block or yard ready for the next trade."],
     ["Spoil removal", "Dug material loaded into the tipper and carted away."],
     ["Material delivery", "Soil, sand, mulch or gravel brought in and spread where it is needed."],
@@ -204,7 +206,7 @@ function Process() {
     ["Give us a call", "Tell us the suburb, the job and anything about access."],
     ["Talk through the job", "We will discuss what needs doing and answer your questions."],
     ["Quote and timing", "Once we understand the job, you get a quote and we agree on a day together."],
-    ["We turn up as one", "Operator, excavator and truck arrive together and get to work."],
+    ["We turn up ready", "The agreed equipment and operator arrive ready to get to work."],
   ];
   return (
     <section id="process" className="relative bg-secondary py-24 text-secondary-foreground md:py-32">
@@ -230,7 +232,7 @@ function Process() {
 
 function Faq() {
   const qs = [
-    ["Can I book excavation and cart-away together?", "Yes. IRB TIPPERS provides an operator, excavator and truck together. We do not offer dry hire or self-drive."],
+    ["What equipment can I book?", "IRB TIPPERS offers bobcat, tipper and excavator hire with an operator. Call to discuss the right combination for your job. No dry hire or self-drive."],
     ["What areas do you cover?", "Our service area has not been published yet. Call us with your suburb and we will let you know whether we can reach you."],
     ["How much does it cost?", "Every job is different, so we quote once we understand the work, access and what needs to be carted away or brought in."],
     ["What should I have ready when I call?", "Tell us what needs doing, roughly how big the area is, how the machines get in, and whether material is coming in or going out."],
@@ -263,7 +265,7 @@ function Quote() {
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">Call for a quote</p>
         <h2 className="mt-4 max-w-5xl font-display text-5xl leading-[0.9] md:text-8xl">Call for a quote.</h2>
         <p className="mt-6 max-w-xl text-lg text-primary-foreground/85">
-          Call IRB TIPPERS to talk through your job, the site access and what needs moving.
+          Call IRB TIPPERS to discuss bobcat, tipper and excavator hire for your job.
         </p>
         <a href={PHONE_LINK} className="mt-10 inline-flex items-center gap-3 bg-secondary px-7 py-4 text-lg font-bold text-secondary-foreground transition hover:-translate-y-0.5 hover:bg-accent hover:text-accent-foreground" data-testid="link-call-for-quote">
           Call for a quote <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
@@ -280,7 +282,7 @@ function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="font-display text-[clamp(3rem,10vw,7rem)] leading-none">IRB <span className="text-primary">Tippers</span></p>
-          <p className="mt-3 text-secondary-foreground/70">Operator, excavator and truck. Australia.</p>
+          <p className="mt-3 text-secondary-foreground/70">Bobcat, tipper and excavator hire with an operator.</p>
         </div>
         <div className="text-sm text-secondary-foreground/70">
           <a href={PHONE_LINK} className="font-bold text-accent hover:underline" data-testid="link-footer-quote">Call for a quote: {PHONE_DISPLAY}</a>
