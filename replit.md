@@ -39,6 +39,7 @@ _Describe the high-level user-facing capabilities of this app once they exist._
 - Describe the 1.7T excavator as suitable for trenching, digging and light excavation jobs.
 - An operator carries out every service; do not suggest self-drive.
 - State that the professional machine operator has over 15 years of experience.
+- Describe the Bobcat/Posi-Track operator as a smudge bar operator with over 15 years of experience.
 - Use yellow, blue and white as centralized website colors.
 - Machinery images are representative only; keep the work gallery reserved for real IRB TIPPERS projects.
 - Public quote form supports optional job photos.

@@ -7,8 +7,8 @@ const PHONE_LINK = "tel:+61410935061";
 const services = [
   {
     number: "01",
-    title: "Posi-Track service\nwith operator",
-    description: "Excavation, site preparation, levelling, landscaping, soil removal and general earthmoving with an experienced Posi-Track operator.",
+    title: "Bobcat / Posi-Track\nservice with operator",
+    description: "Smudge bar operator with over 15 years of experience carrying out Bobcat and Posi-Track excavation, site preparation, levelling, landscaping, soil removal and general earthmoving.",
     icon: Shovel,
   },
   {
