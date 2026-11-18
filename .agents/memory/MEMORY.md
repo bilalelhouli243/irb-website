@@ -1,1 +1,1 @@
-- [Machinery presentation](machinery-imagery.md) — IRB TIPPERS is text-only; describe the kit as a truck and posi bobcat.
+- [Machinery presentation](machinery-imagery.md) — IRB TIPPERS is text-only; describe the service as an excavator and truck with operator.
