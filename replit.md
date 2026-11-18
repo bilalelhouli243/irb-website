@@ -1,6 +1,6 @@
 # IRB TIPPERS
 
-Professional, photo-led website for operator-included bobcat, tandem tipper, and excavation services, with a public quote form.
+Professional, photo-led website for operator-included Posi-Track, tandem tipper, and excavation services, with a public quote form. The operator has over 15 years of experience.
 
 ## Run & Operate
 
@@ -35,8 +35,9 @@ _Describe the high-level user-facing capabilities of this app once they exist._
 ## User preferences
 
 - Business name is IRB TIPPERS.
-- Offer the service with an operator and machinery, not dry hire or self-drive rental.
-- Offer all three services: bobcat, tipper and excavator hire with an operator; do not imply dry or self-drive hire.
+- Describe the business as providing Posi-Track, tipper and excavation services, not equipment hire.
+- An operator carries out every service; do not suggest self-drive.
+- State that the professional machine operator has over 15 years of experience.
 - Use yellow, blue and white as centralized website colors.
 - Machinery images are representative only; keep the work gallery reserved for real IRB TIPPERS projects.
 - Public quote form supports optional job photos.

@@ -7,13 +7,13 @@ const PHONE_LINK = "tel:+61410935061";
 const services = [
   {
     number: "01",
-    title: "Bobcat hire\nwith operator",
-    description: "Excavation, site preparation, levelling, landscaping, soil removal and general earthmoving. The operator manages the machine and material movements on site.",
+    title: "Posi-Track service\nwith operator",
+    description: "Excavation, site preparation, levelling, landscaping, soil removal and general earthmoving with an experienced Posi-Track operator.",
     icon: Shovel,
   },
   {
     number: "02",
-    title: "Tandem tipper hire\nwith operator",
+    title: "Tandem tipper service\nwith operator",
     description: "Operator-included transport and removal for soil, dirt, gravel, rubble and other general materials, including spoil cart-away and site deliveries.",
     icon: Truck,
   },
@@ -25,7 +25,7 @@ const services = [
   },
 ];
 
-const galleryItems = ["Bobcat work", "Tandem tipper", "Site preparation"];
+const galleryItems = ["Posi-Track work", "Tandem tipper", "Site preparation"];
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -65,10 +65,10 @@ function Hero() {
       <div className="hero-photo" role="img" aria-label="Excavation and earthmoving equipment at work" />
       <div className="hero-shade" />
       <div className="hero-inner">
-        <p className="eyebrow hero-eyebrow"><span /> Australian operator-included hire</p>
+        <p className="eyebrow hero-eyebrow"><span /> Australian operator-provided services</p>
             <h1>IRB TIPPERS –<br /><em>Professional</em><br />excavation &amp;<br />earthmoving</h1>
         <div className="hero-bottom">
-          <p>Reliable bobcat and tandem tipper hire with experienced operators for residential, commercial and construction projects.</p>
+          <p>Posi-Track and tandem tipper services with a professional machine operator bringing over 15 years of experience to residential, commercial and construction projects.</p>
           <div className="hero-actions">
             <a href="#quote" className="button button-yellow">Request a quote <ArrowRight size={18} /></a>
             <a href="#contact" className="button button-outline">Contact us</a>
@@ -76,7 +76,7 @@ function Hero() {
         </div>
       </div>
       <a href="#services" className="scroll-cue"><span>Scroll to explore</span><ArrowDown size={17} /></a>
-      <div className="hero-caption">REPRESENTATIVE MACHINERY IMAGE · BOBCAT · TANDEM TIPPER</div>
+      <div className="hero-caption">REPRESENTATIVE MACHINERY IMAGE · POSI-TRACK · TANDEM TIPPER</div>
     </section>
   );
 }
@@ -86,20 +86,20 @@ function Services() {
     <section className="section services-section" id="services">
       <div className="section-head">
         <div><p className="eyebrow">What we do</p><h2>Right machine.<br /><span>Right for the job.</span></h2></div>
-        <p className="section-intro">Hire the equipment with an operator included. Tell us what the site needs and we can discuss a practical fit.</p>
+        <p className="section-intro">Posi-Track and tandem tipper services are provided with a professional operator. Tell us what the site needs and we can discuss a practical fit.</p>
       </div>
       <div className="service-list">
         {services.map(({ number, title, description, icon: Icon }) => (
           <article className="service-row" key={number}>
             <span className="service-number">{number}</span>
-            <img className={`service-photo service-photo-${number}`} src="/images/machinery-pair.jpg" alt="Representative bobcat and tipper machinery" loading="lazy" />
+            <img className={`service-photo service-photo-${number}`} src="/images/machinery-pair.jpg" alt="Representative Posi-Track and tipper machinery" loading="lazy" />
             <div className="service-title-wrap"><Icon className="service-icon" strokeWidth={1.5} /><h3>{title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3></div>
             <p>{description}</p>
             <a href="#quote" className="service-arrow" aria-label={`Request a quote for ${title.replace("\n", " ")}`}><ArrowRight size={19} /></a>
           </article>
         ))}
       </div>
-      <div className="operator-note"><span className="note-line" /><p><strong>Operator included.</strong> Every hire is supplied with an experienced operator. No dry hire or self-drive.</p></div>
+      <div className="operator-note"><span className="note-line" /><p><strong>Professional operator provided.</strong> All machinery services are carried out by an experienced operator; equipment is not supplied for self-drive.</p></div>
     </section>
   );
 }
@@ -107,11 +107,11 @@ function Services() {
 function About() {
   return (
     <section className="about-section" id="about">
-      <div className="about-image" role="img" aria-label="Bobcat prepared for an earthmoving job" />
+      <div className="about-image" role="img" aria-label="Posi-Track loader prepared for an earthmoving job" />
       <div className="about-copy">
         <p className="eyebrow">A straightforward approach</p>
         <h2>Clear answers.<br /><span>Solid work.</span></h2>
-        <p>IRB TIPPERS provides bobcat, tandem tipper and excavation services for residential, commercial and construction projects. All machinery hire includes an operator.</p>
+        <p>IRB TIPPERS provides Posi-Track, tandem tipper and excavation services for residential, commercial and construction projects. Services are carried out by a professional machine operator with over 15 years of experience.</p>
         <p>We focus on reliable service, clear communication and quality workmanship, with the aim of leaving customers satisfied with the work.</p>
         <p>Tell us what needs doing, where the job is and what access is like. We’ll talk through the work and the equipment that may suit.</p>
         <a href="#contact" className="text-link">Contact us <ArrowRight size={17} /></a>
@@ -213,8 +213,8 @@ function QuoteForm() {
           <label>Service required
             <span className="select-wrap"><select name="service" value={selectedService} onChange={(event) => setSelectedService(event.target.value)} required data-testid="select-service">
               <option value="" disabled>Select a service</option>
-              <option>Bobcat hire with operator</option>
-              <option>Tandem tipper hire with operator</option>
+              <option>Posi-Track service with operator</option>
+              <option>Tandem tipper service with operator</option>
               <option>Excavation and site preparation</option>
               <option>Not sure — let’s discuss</option>
             </select><ChevronDown size={16} /></span>

@@ -1,1 +1,1 @@
-- [IRB TIPPERS website](machinery-imagery.md) — Use representative machinery photos, real-project gallery placeholders, three operator-included services and unconfirmed contact placeholders.
+- [IRB TIPPERS website](machinery-imagery.md) — Present Posi-Track, tipper and excavation services with an operator who has over 15 years of experience.
