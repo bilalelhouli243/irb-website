@@ -1,27 +1,21 @@
 import { useState } from "react";
 import { useCreateEnquiry, useRequestUploadUrl } from "@workspace/api-client-react";
-import { ArrowDown, ArrowRight, Check, ChevronDown, HardHat, Menu, Phone, Shovel, Truck, X } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, ChevronDown, Menu, Phone, X } from "lucide-react";
 
 const PHONE = "0410 935 061";
 const PHONE_LINK = "tel:+61410935061";
 const services = [
   {
-    number: "01",
     title: "Posi-Track & Bobcat\nservice with operator",
     description: "Smudge bar operator with over 15 years of experience carrying out Bobcat and Posi-Track excavation, site preparation, levelling, landscaping, soil removal and general earthmoving.",
-    icon: Shovel,
   },
   {
-    number: "02",
     title: "Tandem tipper service\nwith operator",
     description: "Operator-included transport and removal for soil, dirt, gravel, rubble and other general materials, including spoil cart-away and site deliveries.",
-    icon: Truck,
   },
   {
-    number: "03",
     title: "1.7T excavator\nservice with operator",
     description: "For trenching, digging and other light excavation jobs. Share the job details and site access so we can discuss whether the 1.7T excavator is suitable.",
-    icon: HardHat,
   },
 ];
 
@@ -88,13 +82,11 @@ function Services() {
         <p className="section-intro">Posi-Track, Bobcat, 1.7T excavator and tandem tipper services are provided with a professional operator. Tell us what the site needs and we can discuss a practical fit.</p>
       </div>
       <div className="service-list">
-        {services.map(({ number, title, description, icon: Icon }) => (
-          <article className="service-row" key={number}>
-            <span className="service-number">{number}</span>
-            <img className={`service-photo service-photo-${number}`} src="/images/machinery-pair.jpg" alt="Representative earthmoving machinery" loading="lazy" />
-            <div className="service-title-wrap"><Icon className="service-icon" strokeWidth={1.5} /><h3>{title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3></div>
+        {services.map(({ title, description }) => (
+          <article className="service-row" key={title}>
+            <div className="service-title-wrap"><h3>{title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3></div>
             <p>{description}</p>
-            <a href="#quote" className="service-arrow" aria-label={`Request a quote for ${title.replace("\n", " ")}`}><ArrowRight size={19} /></a>
+            <a href="#quote" className="service-link">Request a quote</a>
           </article>
         ))}
       </div>
