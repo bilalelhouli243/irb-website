@@ -115,7 +115,7 @@ function About() {
         <p>Tell us what needs doing, where the job is and what access is like. We’ll talk through the work and the equipment that may suit.</p>
         <a href="#contact" className="text-link">Contact us <ArrowRight size={17} /></a>
         <div className="about-details">
-          <div><span>Service area</span><strong>To be confirmed</strong></div>
+          <div><span>Service area</span><strong>Melbourne</strong></div>
           <div><span>Enquiries</span><strong><a href={PHONE_LINK}>{PHONE}</a></strong></div>
         </div>
       </div>
@@ -243,7 +243,7 @@ function Footer() {
     <footer className="footer" id="contact">
       <div className="footer-main">
         <div><a className="footer-brand" href="#home" aria-label="IRB Tippers home"><img src="/images/irb-tippers-logo.png" alt="IRB Tippers — Posi Bobcat and excavation" /></a><p>Professional excavation &amp; earthmoving.</p></div>
-        <div className="footer-contact"><span>Get in touch</span><a href={PHONE_LINK}>{PHONE}</a><button className="email-placeholder" type="button" disabled aria-label="Email contact, address to be confirmed" data-testid="button-email-placeholder">Email · To be confirmed</button><span>Service area <strong>To be confirmed</strong></span></div>
+        <div className="footer-contact"><span>Get in touch</span><a href={PHONE_LINK}>{PHONE}</a><button className="email-placeholder" type="button" disabled aria-label="Email contact, address to be confirmed" data-testid="button-email-placeholder">Email · To be confirmed</button><span>Service area <strong>Melbourne</strong></span></div>
         <a className="footer-cta" href="#quote">Request a quote <ArrowRight size={18} /></a>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} IRB TIPPERS</span><a href="#home">Back to top ↑</a></div>

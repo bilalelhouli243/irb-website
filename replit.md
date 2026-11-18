@@ -42,7 +42,8 @@ _Describe the high-level user-facing capabilities of this app once they exist._
 - Machinery images are representative only; keep the work gallery reserved for real IRB TIPPERS projects.
 - Public quote form supports optional job photos.
 - Business phone number: 0410 935 061.
-- Email and service area have not been supplied; do not invent them.
+- Business service area: Melbourne.
+- Email has not been supplied; do not invent it.
 
 ## Gotchas
 
