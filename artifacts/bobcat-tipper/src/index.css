@@ -92,9 +92,12 @@ button { cursor: pointer; }
 .service-row > p { max-width: 360px; margin: 0; color: var(--irb-muted); font-size: 13px; line-height: 1.7; }
 .service-link { justify-self: end; color: var(--irb-blue); font-size: 11px; font-weight: 700; white-space: nowrap; border-bottom: 1px solid var(--irb-yellow); padding-bottom: 5px; }
 .service-link:hover { color: #98700d; }
-.operator-note { max-width: 1180px; margin: 34px auto 0; display: flex; align-items: center; gap: 18px; }
-.note-line { width: 29px; height: 2px; background: var(--irb-yellow); }
-.operator-note p { margin: 0; color: var(--irb-muted); font-size: 12px; }
+.services-offered { max-width: 1180px; margin: 34px auto 0; }
+.services-offered h3 { margin: 0 0 14px; color: var(--irb-ink); font: 700 19px/1.3 'Manrope', sans-serif; }
+.services-bullets { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.services-bullets li { display: flex; align-items: baseline; gap: 16px; color: var(--irb-muted); font-size: 13px; line-height: 1.6; }
+.services-bullets li span { flex: 0 0 29px; height: 2px; background: var(--irb-yellow); transform: translateY(-3px); }
+.operator-note { margin: 22px 0 0; color: var(--irb-muted); font-size: 12px; line-height: 1.7; }
 .operator-note strong { color: var(--irb-ink); }
 
 .about-section { display: grid; grid-template-columns: 1.05fr .95fr; min-height: 610px; background: var(--irb-blue); color: var(--irb-white); }
@@ -214,9 +217,10 @@ button { cursor: pointer; }
   .service-title-wrap h3 { font-size: 20px; }
   .service-row > p { max-width: 450px; margin: 0; font-size: 12px; }
   .service-link { justify-self: start; }
-  .operator-note { align-items: flex-start; margin-top: 25px; }
-  .operator-note p { font-size: 11px; line-height: 1.6; }
-  .note-line { flex: 0 0 20px; margin-top: 8px; }
+  .services-offered { margin-top: 25px; }
+  .services-bullets li { gap: 12px; font-size: 12px; }
+  .services-bullets li span { flex-basis: 20px; }
+  .operator-note { font-size: 11px; line-height: 1.6; }
   .about-section { grid-template-columns: 1fr; }
   .about-image { min-height: 360px; background-position: center; }
   .about-copy { padding: 67px 25px 70px; }

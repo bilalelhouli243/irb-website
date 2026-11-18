@@ -7,7 +7,7 @@ const PHONE_LINK = "tel:+61410935061";
 const services = [
   {
     title: "Posi-Track & Bobcat\nservice with operator",
-    description: "Professional smudge bar operator with 15+ years of experience carrying out Bobcat and Posi-Track excavation, site preparation, levelling, landscaping, soil removal and general earthmoving. Efficient bin loading with heavy machinery is also available.",
+    description: "Professional smudge bar operator with 15+ years of experience carrying out Bobcat and Posi-Track excavation, site preparation, levelling, landscaping, soil removal and general earthmoving.",
   },
   {
     title: "Tandem tipper service\nwith operator",
@@ -94,7 +94,20 @@ function Services() {
           </article>
         ))}
       </div>
-      <div className="operator-note"><span className="note-line" /><p><strong>Professional operator provided.</strong> 15+ years of experience across all services. Fully insured machinery and public liability. Equipment is not supplied for self-drive.</p></div>
+      <div className="services-offered">
+        <h3>Our services</h3>
+        <ul className="services-bullets">
+          <li><span aria-hidden="true" />Posi-Track services</li>
+          <li><span aria-hidden="true" />Bobcat smudge bar services</li>
+          <li><span aria-hidden="true" />Tandem tipper services</li>
+          <li><span aria-hidden="true" />1.7T excavator for trenching, digging and light jobs</li>
+          <li><span aria-hidden="true" />Landscaping for residential, industrial and warehousing sites</li>
+          <li><span aria-hidden="true" />Body corporate clean-ups and maintenance</li>
+          <li><span aria-hidden="true" />Concrete pathways and driveways, including preparation work from start to finish</li>
+          <li><span aria-hidden="true" />Efficient bin loading with heavy machinery</li>
+        </ul>
+        <p className="operator-note"><strong>Professional operator provided.</strong> 15+ years of experience across all services. Fully insured machinery and public liability. Equipment is not supplied for self-drive.</p>
+      </div>
     </section>
   );
 }
