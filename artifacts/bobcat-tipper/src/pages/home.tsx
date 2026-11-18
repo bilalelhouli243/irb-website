@@ -7,15 +7,15 @@ const PHONE_LINK = "tel:+61410935061";
 const services = [
   {
     title: "Posi-Track & Bobcat\nservice with operator",
-    description: "Professional smudge bar operator with over 15 years of experience carrying out Bobcat and Posi-Track excavation, site preparation, levelling, landscaping, soil removal and general earthmoving.",
+    description: "Professional smudge bar operator with 15+ years of experience carrying out Bobcat and Posi-Track excavation, site preparation, levelling, landscaping, soil removal and general earthmoving.",
   },
   {
     title: "Tandem tipper service\nwith operator",
-    description: "Professional operator with over 15 years of experience providing transport and removal for soil, dirt, gravel, rubble and other general materials, including spoil cart-away and site deliveries.",
+    description: "Professional operator with 15+ years of experience providing transport and removal for soil, dirt, gravel, rubble and other general materials, including spoil cart-away and site deliveries.",
   },
   {
     title: "1.7T excavator\nservice with operator",
-    description: "Professional operator with over 15 years of experience for trenching, digging and other light excavation jobs. Share the job details and site access so we can discuss whether the 1.7T excavator is suitable.",
+    description: "Professional operator with 15+ years of experience for trenching, digging and other light excavation jobs. Share the job details and site access so we can discuss whether the 1.7T excavator is suitable.",
   },
 ];
 
@@ -61,7 +61,7 @@ function Hero() {
         <p className="eyebrow hero-eyebrow"><span /> Australian operator-provided services</p>
             <h1>IRB TIPPERS –<br /><em>Professional</em><br />excavation &amp;<br />earthmoving</h1>
         <div className="hero-bottom">
-          <p>Posi-Track, Bobcat, 1.7T excavator and tandem tipper services, carried out by a professional machine operator with over 15 years of experience.</p>
+          <p>Posi-Track, Bobcat, 1.7T excavator and tandem tipper services, carried out by a professional machine operator with 15+ years of experience.</p>
           <div className="hero-actions">
             <a href="#quote" className="button button-yellow">Request a quote <ArrowRight size={18} /></a>
             <a href="#contact" className="button button-outline">Contact us</a>
@@ -90,7 +90,7 @@ function Services() {
           </article>
         ))}
       </div>
-      <div className="operator-note"><span className="note-line" /><p><strong>Professional operator provided.</strong> All machinery services are carried out by an experienced operator; equipment is not supplied for self-drive.</p></div>
+      <div className="operator-note"><span className="note-line" /><p><strong>Professional operator provided.</strong> 15+ years of experience across all services. Equipment is not supplied for self-drive.</p></div>
     </section>
   );
 }
@@ -102,7 +102,7 @@ function About() {
       <div className="about-copy">
         <p className="eyebrow">A straightforward approach</p>
         <h2>Clear answers.<br /><span>Solid work.</span></h2>
-        <p>IRB TIPPERS provides Posi-Track, Bobcat smudge bar, 1.7T excavator, tandem tipper and site preparation services for residential, commercial and construction projects. The services are carried out by a professional machine operator with over 15 years of experience.</p>
+        <p>IRB TIPPERS provides Posi-Track, Bobcat smudge bar, 1.7T excavator, tandem tipper and site preparation services for residential, commercial and construction projects. The services are carried out by a professional machine operator with 15+ years of experience.</p>
         <p>We focus on reliable service, clear communication and quality workmanship, with the aim of leaving customers satisfied with the work.</p>
         <p>Tell us what needs doing, where the job is and what access is like. We’ll talk through the work and the equipment that may suit.</p>
         <a href="#contact" className="text-link">Contact us <ArrowRight size={17} /></a>

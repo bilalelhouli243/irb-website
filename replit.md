@@ -1,6 +1,6 @@
 # IRB TIPPERS
 
-Professional, photo-led website for operator-provided Posi-Track, Bobcat smudge bar, 1.7T excavator, tandem tipper, and site preparation services, with a public quote form. The operator has over 15 years of experience.
+Professional, photo-led website for operator-provided Posi-Track, Bobcat smudge bar, 1.7T excavator, tandem tipper, and site preparation services, with a public quote form. The operator has 15+ years of experience across services.
 
 ## Run & Operate
 
@@ -38,8 +38,8 @@ _Describe the high-level user-facing capabilities of this app once they exist._
 - Describe the business as providing Posi-Track, Bobcat smudge bar, 1.7T excavator, tipper and site preparation services, not equipment hire.
 - Describe the 1.7T excavator as suitable for trenching, digging and light excavation jobs.
 - An operator carries out every service; do not suggest self-drive.
-- State that the professional machine operator has over 15 years of experience.
-- Describe the Bobcat/Posi-Track operator as a smudge bar operator with over 15 years of experience.
+- State that the professional machine operator has 15+ years of experience across all services.
+- Describe the Bobcat/Posi-Track operator as a smudge bar operator with 15+ years of experience.
 - Use yellow, blue and white as centralized website colors.
 - Machinery images are representative only; keep the work gallery reserved for real IRB TIPPERS projects.
 - Public quote form supports optional job photos.
