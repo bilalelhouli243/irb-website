@@ -7,15 +7,15 @@ const PHONE_LINK = "tel:+61410935061";
 const services = [
   {
     title: "Posi-Track & Bobcat\nservice with operator",
-    description: "Smudge bar operator with over 15 years of experience carrying out Bobcat and Posi-Track excavation, site preparation, levelling, landscaping, soil removal and general earthmoving.",
+    description: "Professional smudge bar operator with over 15 years of experience carrying out Bobcat and Posi-Track excavation, site preparation, levelling, landscaping, soil removal and general earthmoving.",
   },
   {
     title: "Tandem tipper service\nwith operator",
-    description: "Operator-included transport and removal for soil, dirt, gravel, rubble and other general materials, including spoil cart-away and site deliveries.",
+    description: "Professional operator with over 15 years of experience providing transport and removal for soil, dirt, gravel, rubble and other general materials, including spoil cart-away and site deliveries.",
   },
   {
     title: "1.7T excavator\nservice with operator",
-    description: "For trenching, digging and other light excavation jobs. Share the job details and site access so we can discuss whether the 1.7T excavator is suitable.",
+    description: "Professional operator with over 15 years of experience for trenching, digging and other light excavation jobs. Share the job details and site access so we can discuss whether the 1.7T excavator is suitable.",
   },
 ];
 
