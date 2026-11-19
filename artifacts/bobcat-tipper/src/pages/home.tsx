@@ -123,6 +123,7 @@ function Services() {
           <li><span aria-hidden="true" />Landscaping for residential, industrial and warehousing sites</li>
           <li><span aria-hidden="true" />Body corporate clean-ups and maintenance</li>
           <li><span aria-hidden="true" />Concrete pathways and driveways, including preparation work from start to finish</li>
+          <li><span aria-hidden="true" />Partial demolition</li>
           <li><span aria-hidden="true" />Efficient bin loading with heavy machinery</li>
           <li><span aria-hidden="true" />Machinery is fully insured, with public liability cover</li>
           <li><span aria-hidden="true" />Professional operator provided — 15+ years of experience across all services. Equipment is not supplied for self-drive.</li>
