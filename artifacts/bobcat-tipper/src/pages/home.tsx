@@ -146,7 +146,7 @@ function Services() {
 function About() {
   return (
     <section className="about-section" id="about">
-      <div className="about-image" role="img" aria-label="Posi-Track loader prepared for an earthmoving job" />
+      <div className="about-image" role="img" aria-label="Compact loader moving a mound of soil at a worksite" />
       <div className="about-copy">
         <p className="eyebrow">A straightforward approach</p>
         <h2>Clear answers.<br /><span>Solid work.</span></h2>
