@@ -54,7 +54,7 @@ button { cursor: pointer; }
 .menu-toggle,.mobile-nav { display: none; }
 
 .hero { position: relative; min-height: 740px; min-height: min(850px, 100svh); overflow: hidden; display: flex; align-items: flex-end; background: var(--irb-blue-deep); color: var(--irb-white); }
-.hero-photo { position: absolute; inset: 0; background-image: url('/images/machinery-pair.jpg'); background-size: cover; background-position: center 56%; opacity: .73; }
+.hero-photo { position: absolute; inset: 0; background-image: url('/images/irb-tippers-hero.jpg'); background-size: cover; background-position: center 56%; opacity: .73; }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(9 28 43 / 88%) 0%, rgb(13 37 54 / 66%) 49%, rgb(12 30 44 / 17%) 100%), linear-gradient(0deg, rgb(9 28 43 / 35%), transparent 56%); }
 .hero-inner { position: relative; z-index: 1; width: min(100%, 1440px); margin: 0 auto; padding: 170px 10.3% 114px; }
 .eyebrow { margin: 0; color: #b77800; font: 700 10px 'DM Sans', sans-serif; letter-spacing: .17em; line-height: 1.5; text-transform: uppercase; }

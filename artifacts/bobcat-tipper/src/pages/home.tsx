@@ -89,7 +89,7 @@ function Header() {
 function Hero() {
   return (
     <section className="hero" id="home">
-      <div className="hero-photo" role="img" aria-label="Excavation and earthmoving equipment at work" />
+      <div className="hero-photo" role="img" aria-label="IRB Tippers compact loader loading a tandem tipper beside an excavator" />
       <div className="hero-shade" />
       <div className="hero-inner">
         <p className="eyebrow hero-eyebrow"><span /> Australian operator-provided services</p>
@@ -102,7 +102,7 @@ function Hero() {
         </div>
       </div>
       <a href="#services" className="scroll-cue"><span>Scroll to explore</span><ArrowDown size={17} /></a>
-      <div className="hero-caption">REPRESENTATIVE MACHINERY IMAGE · POSI-TRACK · TANDEM TIPPER</div>
+      <div className="hero-caption">POSI-TRACK · TANDEM TIPPER · EXCAVATOR</div>
     </section>
   );
 }
