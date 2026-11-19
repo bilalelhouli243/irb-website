@@ -53,15 +53,12 @@ const services = [
   },
 ];
 
-const galleryItems = ["Posi-Track work", "Tandem tipper", "1.7T excavator"];
-
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const links = [
     ["#home", "Home"],
     ["#services", "Services"],
     ["#about", "About"],
-    ["#work", "Our work"],
     ["#contact", "Contact"],
   ];
   return (
@@ -159,26 +156,6 @@ function About() {
           <div><span>Enquiries</span><strong><a href={PHONE_LINK}>{PHONE}</a></strong></div>
         </div>
       </div>
-    </section>
-  );
-}
-
-function Gallery() {
-  return (
-    <section className="section work-section" id="work">
-      <div className="section-head work-head">
-        <div><p className="eyebrow">Work gallery</p><h2>Work in progress.<br /><span>Real projects soon.</span></h2></div>
-        <p className="section-intro">Project photography will be added here. The spaces below are reserved for actual IRB TIPPERS jobs.</p>
-      </div>
-      <div className="gallery-grid">
-        {galleryItems.map((item, index) => (
-          <figure className={`gallery-item gallery-item-${index + 1}`} key={item}>
-            <div className="gallery-placeholder"><span>PROJECT PHOTO</span><strong>Photography<br />coming soon</strong></div>
-            <figcaption><span>0{index + 1}</span>{item}<ArrowRight size={17} /></figcaption>
-          </figure>
-        ))}
-      </div>
-      <p className="gallery-disclaimer">These image areas are placeholders, not examples of completed IRB TIPPERS projects.</p>
     </section>
   );
 }
@@ -300,7 +277,7 @@ export default function Home() {
 
   return (
     <ContactDialogContext.Provider value={openContact}>
-      <main><Header /><Hero /><Services /><About /><Gallery /><QuoteForm /><Footer /><ContactDialog open={contactOpen} onClose={closeContact} /></main>
+      <main><Header /><Hero /><Services /><About /><QuoteForm /><Footer /><ContactDialog open={contactOpen} onClose={closeContact} /></main>
     </ContactDialogContext.Provider>
   );
 }
