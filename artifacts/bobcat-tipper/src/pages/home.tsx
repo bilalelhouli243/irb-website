@@ -120,7 +120,7 @@ function Services() {
           <li><span aria-hidden="true" />Bobcat smudge bar services</li>
           <li><span aria-hidden="true" />Tandem tipper services</li>
           <li><span aria-hidden="true" />1.7T excavator for trenching, digging and light jobs</li>
-          <li><span aria-hidden="true" />Landscaping for residential, industrial and warehousing sites</li>
+          <li><span aria-hidden="true" />Landscaping, including retaining walls, for residential, industrial and warehousing sites</li>
           <li><span aria-hidden="true" />Body corporate clean-ups and maintenance</li>
           <li><span aria-hidden="true" />Prepping properties for extensions</li>
           <li><span aria-hidden="true" />Concrete pathways and driveways, including preparation work from start to finish</li>
