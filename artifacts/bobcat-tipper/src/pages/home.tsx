@@ -89,9 +89,9 @@ function Hero() {
       <div className="hero-photo" role="img" aria-label="IRB Tippers compact loader loading a tandem tipper beside an excavator" />
       <div className="hero-shade" />
       <div className="hero-inner">
-        <p className="eyebrow hero-eyebrow" data-reveal><span /> Australian operator-provided services</p>
-            <h1 data-reveal>IRB TIPPERS –<br /><em>Professional</em><br />excavation &amp;<br />earthmoving</h1>
-        <div className="hero-bottom" data-reveal>
+        <p className="eyebrow hero-eyebrow"><span /> Australian operator-provided services</p>
+        <h1>IRB TIPPERS –<br /><em>Professional</em><br />excavation &amp;<br />earthmoving</h1>
+        <div className="hero-bottom">
           <p>Posi-Track, Bobcat, 1.7T excavator and tandem tipper services, carried out by a professional machine operator with 15+ years of experience.</p>
           <div className="hero-actions">
             <ContactAction className="button button-yellow">Contact us <ArrowRight size={18} /></ContactAction>
@@ -107,14 +107,14 @@ function Hero() {
 function Services() {
   return (
     <section className="section services-section" id="services">
-      <div className="section-head" data-reveal>
+      <div className="section-head">
         <div>
           <p className="eyebrow">What we do</p>
           <h2>Services we offer</h2>
           <div className="services-heading-lines" aria-hidden="true"><span /><span /><span /></div>
         </div>
       </div>
-      <div className="services-offered" data-reveal>
+      <div className="services-offered">
         <ul className="services-bullets">
           <li><span aria-hidden="true" />Posi-Track services</li>
           <li><span aria-hidden="true" />Bobcat smudge bar services</li>
@@ -132,7 +132,7 @@ function Services() {
       </div>
       <div className="service-list">
         {services.map(({ title, description }) => (
-          <article className="service-row" key={title} data-reveal>
+          <article className="service-row" key={title}>
             <div className="service-title-wrap"><h3>{title.split("\n").map((line) => <span key={line}>{line}</span>)}</h3></div>
             <p>{description}</p>
             <ContactAction className="service-link">Contact us</ContactAction>
@@ -146,8 +146,8 @@ function Services() {
 function About() {
   return (
     <section className="about-section" id="about">
-      <div className="about-image" role="img" aria-label="Compact loader moving a mound of soil at a worksite" data-reveal />
-      <div className="about-copy" data-reveal>
+      <div className="about-image" role="img" aria-label="Compact loader moving a mound of soil at a worksite" />
+      <div className="about-copy">
         <p className="eyebrow">A straightforward approach</p>
         <h2>Clear answers.<br /><span>Solid work.</span></h2>
         <p>IRB TIPPERS provides Posi-Track, Bobcat smudge bar, 1.7T excavator, tandem tipper and site preparation services for residential, commercial and construction projects. The services are carried out by a professional machine operator with 15+ years of experience.</p>
@@ -211,13 +211,13 @@ function QuoteForm() {
 
   return (
     <section className="quote-section" id="quote">
-      <div className="quote-intro" data-reveal>
+      <div className="quote-intro">
         <p className="eyebrow">Quote request</p>
         <h2>Tell us what<br />you’re <em>working on.</em></h2>
         <p>Share a few details and we’ll be in touch to talk through the job.</p>
         <div className="quote-phone"><span>Prefer to talk?</span><a href={PHONE_LINK}><Phone size={16} /> {PHONE}</a></div>
       </div>
-      <form className="quote-form" onSubmit={submitEnquiry} data-reveal>
+      <form className="quote-form" onSubmit={submitEnquiry}>
         {successReference && <div className="form-success" role="status"><Check size={20} /><div><strong>Request received.</strong><span>Reference: {successReference}. We’ll be in touch to discuss your job.</span></div><button type="button" aria-label="Dismiss success message" onClick={() => setSuccessReference("")}><X size={17} /></button></div>}
         {formError && <div className="form-error" role="alert">{formError}</div>}
         <div className="form-row">
@@ -277,32 +277,6 @@ export default function Home() {
   const [contactOpen, setContactOpen] = useState(false);
   const openContact = useCallback(() => setContactOpen(true), []);
   const closeContact = useCallback(() => setContactOpen(false), []);
-
-  useEffect(() => {
-    const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
-    if (!elements.length) return;
-
-    document.documentElement.classList.add("motion-ready");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion || !("IntersectionObserver" in window)) {
-      elements.forEach((element) => element.classList.add("is-visible"));
-      return () => document.documentElement.classList.remove("motion-ready");
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -48px 0px" });
-
-    elements.forEach((element) => observer.observe(element));
-    return () => {
-      observer.disconnect();
-      document.documentElement.classList.remove("motion-ready");
-    };
-  }, []);
 
   return (
     <ContactDialogContext.Provider value={openContact}>
