@@ -172,6 +172,51 @@ button { cursor: pointer; }
 .contact-dialog-options a:hover { border-color: var(--irb-yellow); }
 .contact-dialog-options svg { color: #c64b00; }
 
+/* A slow, almost imperceptible camera drift gives the machinery image a little life. */
+.hero-photo {
+  inset: -2%;
+  transform: scale(1.015);
+  animation: hero-photo-drift 26s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+  will-change: transform;
+}
+@keyframes hero-photo-drift {
+  from { transform: scale(1.015) translate3d(0, 0, 0); }
+  to { transform: scale(1.055) translate3d(-.35%, -.25%, 0); }
+}
+
+/* Reveal only after JS is ready, so content remains available without scripting. */
+.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 680ms cubic-bezier(.2, .7, .2, 1), transform 680ms cubic-bezier(.2, .7, .2, 1);
+}
+.motion-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.hero-eyebrow[data-reveal] { transition-delay: 60ms; }
+.hero h1[data-reveal] { transition-delay: 150ms; }
+.hero-bottom[data-reveal] { transition-delay: 250ms; }
+.service-row:nth-child(2)[data-reveal] { transition-delay: 80ms; }
+.service-row:nth-child(3)[data-reveal] { transition-delay: 150ms; }
+
+/* Warm, controlled feedback across every control and CTA. */
+:is(button, .button, .service-link, .text-link, .footer-cta, .nav-quote, .mobile-contact, .contact-dialog-options a) {
+  transition: box-shadow 180ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+:is(button, .button, .service-link, .text-link, .footer-cta, .nav-quote, .mobile-contact, .contact-dialog-options a):hover:not(:disabled) {
+  box-shadow: 0 0 0 1px rgb(255 105 0 / 62%), 0 5px 18px rgb(255 105 0 / 18%);
+}
+:is(button, .button, .service-link, .text-link, .footer-cta, .nav-quote, .mobile-contact, .contact-dialog-options a):active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 5px rgb(30 18 10 / 16%), 0 0 0 1px rgb(255 105 0 / 75%);
+}
+:is(button, .button, .service-link, .text-link, .footer-cta, .nav-quote, .mobile-contact, .contact-dialog-options a):focus-visible {
+  outline: 2px solid var(--irb-yellow);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px rgb(255 105 0 / 16%);
+}
+
 @media (max-width: 900px) {
   .section { padding-right: 7%; padding-left: 7%; }
   .about-copy { padding: 65px 7%; }
@@ -245,4 +290,6 @@ button { cursor: pointer; }
 }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .hero-photo { animation: none !important; transform: none !important; }
+  .motion-ready [data-reveal] { opacity: 1; transform: none; }
 }
