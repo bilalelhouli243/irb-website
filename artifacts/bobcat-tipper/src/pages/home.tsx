@@ -1,6 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { useCreateEnquiry, useRequestUploadUrl } from "@workspace/api-client-react";
-import { ArrowDown, ArrowRight, Check, ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
+import { ArrowDown, ArrowRight, Mail, Menu, Phone, X } from "lucide-react";
 
 const PHONE = "0410 935 061";
 const PHONE_LINK = "tel:+61410935061";
@@ -163,103 +162,6 @@ function About() {
   );
 }
 
-function QuoteForm() {
-  const createEnquiry = useCreateEnquiry();
-  const requestUploadUrl = useRequestUploadUrl();
-  const [successReference, setSuccessReference] = useState("");
-  const [formError, setFormError] = useState("");
-  const [selectedService, setSelectedService] = useState("");
-  const [photo, setPhoto] = useState<File | null>(null);
-
-  async function submitEnquiry(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setFormError("");
-    const form = event.currentTarget;
-    const values = new FormData(form);
-    const data = {
-      name: String(values.get("name") || "").trim(),
-      phone: String(values.get("phone") || "").trim(),
-      email: String(values.get("email") || "").trim() || undefined,
-      suburb: String(values.get("suburb") || "").trim(),
-      service: String(values.get("service") || "").trim(),
-      description: String(values.get("description") || "").trim(),
-      preferredDate: String(values.get("preferredDate") || "").trim() || undefined,
-    };
-    try {
-      let photoPath: string | undefined;
-      if (photo) {
-        const upload = await requestUploadUrl.mutateAsync({
-          data: { name: photo.name, size: photo.size, contentType: photo.type as "image/jpeg" | "image/png" | "image/webp" },
-        });
-        const uploaded = await fetch(upload.uploadURL, {
-          method: "PUT",
-          headers: { "Content-Type": photo.type },
-          body: photo,
-        });
-        if (!uploaded.ok) throw new Error("Photo upload failed.");
-        photoPath = upload.objectPath;
-      }
-      const receipt = await createEnquiry.mutateAsync({ data: { ...data, photoPath } });
-      setSuccessReference(receipt.reference);
-      form.reset();
-      setSelectedService("");
-      setPhoto(null);
-    } catch {
-      setFormError(`We couldn’t send your request just now. Please try again, or call us on ${PHONE}.`);
-    }
-  }
-
-  return (
-    <section className="quote-section" id="quote">
-      <div className="quote-intro">
-        <p className="eyebrow">Quote request</p>
-        <h2>Tell us what<br />you’re <em>working on.</em></h2>
-        <p>Share a few details and we’ll be in touch to talk through the job.</p>
-        <div className="quote-phone"><span>Prefer to talk?</span><a href={PHONE_LINK}><Phone size={16} /> {PHONE}</a></div>
-      </div>
-      <form className="quote-form" onSubmit={submitEnquiry}>
-        {successReference && <div className="form-success" role="status"><Check size={20} /><div><strong>Request received.</strong><span>Reference: {successReference}. We’ll be in touch to discuss your job.</span></div><button type="button" aria-label="Dismiss success message" onClick={() => setSuccessReference("")}><X size={17} /></button></div>}
-        {formError && <div className="form-error" role="alert">{formError}</div>}
-        <div className="form-row">
-          <label>Your name<input name="name" type="text" autoComplete="name" placeholder="Name" minLength={2} maxLength={120} required data-testid="input-name" /></label>
-          <label>Phone<input name="phone" type="tel" autoComplete="tel" placeholder="0412 345 678" minLength={8} maxLength={30} required data-testid="input-phone" /></label>
-        </div>
-        <div className="form-row">
-          <label>Email <span className="optional">Optional</span><input name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} data-testid="input-email" /></label>
-          <label>Job location<input name="suburb" type="text" autoComplete="address-level2" placeholder="Suburb or site address" minLength={2} maxLength={150} required data-testid="input-location" /></label>
-        </div>
-        <div className="form-row">
-          <label>Service required
-            <span className="select-wrap"><select name="service" value={selectedService} onChange={(event) => setSelectedService(event.target.value)} required data-testid="select-service">
-              <option value="" disabled>Select a service</option>
-              <option>Posi-Track service with operator</option>
-              <option>Bobcat smudge bar service with operator</option>
-              <option>1.7T excavator service with operator</option>
-              <option>Tandem tipper service with operator</option>
-              <option>Site preparation</option>
-              <option>Not sure — let’s discuss</option>
-            </select><ChevronDown size={16} /></span>
-          </label>
-          <label>Preferred date <span className="optional">Optional</span><input name="preferredDate" type="date" data-testid="input-preferred-date" /></label>
-        </div>
-        <label>Tell us about the job<textarea name="description" placeholder="What needs doing? Include access details or materials to move if you know them." minLength={10} maxLength={5000} rows={4} required data-testid="input-description" /></label>
-        <label className="upload-field">Add a photo <span className="optional">Optional · JPG, PNG or WebP · up to 8 MB</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => {
-          const file = event.target.files?.[0] ?? null;
-          if (file && (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 8 * 1024 * 1024)) {
-            setFormError("Choose a JPG, PNG or WebP photo under 8 MB.");
-            event.target.value = "";
-            setPhoto(null);
-            return;
-          }
-          setFormError("");
-          setPhoto(file);
-        }} data-testid="input-photo-upload" /><span className="upload-hint">{photo ? `Selected: ${photo.name}` : "Optional site photo to help us understand the job."}</span></label>
-        <div className="form-submit-row"><p>We’ll only use these details to respond to your enquiry.</p><button className="button button-blue" type="submit" disabled={createEnquiry.isPending || requestUploadUrl.isPending} data-testid="button-submit-enquiry">{createEnquiry.isPending || requestUploadUrl.isPending ? "Sending request…" : "Submit enquiry"} <ArrowRight size={17} /></button></div>
-      </form>
-    </section>
-  );
-}
-
 function Footer() {
   return (
     <footer className="footer" id="contact">
@@ -280,7 +182,7 @@ export default function Home() {
 
   return (
     <ContactDialogContext.Provider value={openContact}>
-      <main><Header /><Hero /><Services /><About /><QuoteForm /><Footer /><ContactDialog open={contactOpen} onClose={closeContact} /></main>
+      <main><Header /><Hero /><Services /><About /><Footer /><ContactDialog open={contactOpen} onClose={closeContact} /></main>
     </ContactDialogContext.Provider>
   );
 }
