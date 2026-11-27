@@ -42,7 +42,7 @@ jobs:
       - name: Build static frontend
         run: pnpm --filter @workspace/bobcat-tipper run build
         env:
-          BASE_PATH: /irb-website/
+          BASE_PATH: /
           PORT: 4173
 
       - name: Configure GitHub Pages
