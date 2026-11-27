@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, Mail, Menu, Phone, X } from "lucide-react";
 const PHONE = "0410 935 061";
 const PHONE_LINK = "tel:+61410935061";
 const EMAIL = "irbtippers@gmail.com";
+const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 const ContactDialogContext = createContext<(() => void) | null>(null);
 
 function ContactAction({ className, children, onClick }: { className: string; children: ReactNode; onClick?: () => void }) {
@@ -64,7 +65,7 @@ function Header() {
     <header className="site-header">
       <div className="nav-wrap">
         <a href="#home" className="brand" aria-label="IRB Tippers home">
-          <img src="/images/irb-tippers-logo.png" alt="IRB Tippers — Posi Bobcat and excavation" />
+          <img src={assetUrl("images/irb-tippers-logo.png")} alt="IRB Tippers — Posi Bobcat and excavation" />
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map(([href, label]) => <a href={href} key={href}>{label}</a>)}
@@ -85,7 +86,7 @@ function Header() {
 function Hero() {
   return (
     <section className="hero" id="home">
-      <div className="hero-photo" role="img" aria-label="IRB Tippers compact loader loading a tandem tipper beside an excavator" />
+      <div className="hero-photo" style={{ backgroundImage: `url("${assetUrl("images/irb-tippers-hero.jpg")}")` }} role="img" aria-label="IRB Tippers compact loader loading a tandem tipper beside an excavator" />
       <div className="hero-shade" />
       <div className="hero-inner">
         <p className="eyebrow hero-eyebrow"><span /> Australian operator-provided services</p>
@@ -145,7 +146,7 @@ function Services() {
 function About() {
   return (
     <section className="about-section" id="about">
-      <div className="about-image" role="img" aria-label="Compact loader moving a mound of soil at a worksite" />
+      <div className="about-image" style={{ backgroundImage: `url("${assetUrl("images/irb-tippers-about.jpg")}")` }} role="img" aria-label="Compact loader moving a mound of soil at a worksite" />
       <div className="about-copy">
         <p className="eyebrow">A straightforward approach</p>
         <h2>Clear answers.<br /><span>Solid work.</span></h2>
@@ -166,7 +167,7 @@ function Footer() {
   return (
     <footer className="footer" id="contact">
       <div className="footer-main">
-        <div><a className="footer-brand" href="#home" aria-label="IRB Tippers home"><img src="/images/irb-tippers-logo.png" alt="IRB Tippers — Posi Bobcat and excavation" /></a><p>Professional excavation &amp; earthmoving.</p></div>
+        <div><a className="footer-brand" href="#home" aria-label="IRB Tippers home"><img src={assetUrl("images/irb-tippers-logo.png")} alt="IRB Tippers — Posi Bobcat and excavation" /></a><p>Professional excavation &amp; earthmoving.</p></div>
         <div className="footer-contact"><span>Get in touch</span><a href={PHONE_LINK}>{PHONE}</a><a className="footer-email" href={`mailto:${EMAIL}`}>{EMAIL}</a><span>Service area <strong>Servicing Melbourne, Greater Melbourne, surrounding areas</strong></span></div>
         <ContactAction className="footer-cta">Contact us <ArrowRight size={18} /></ContactAction>
       </div>
