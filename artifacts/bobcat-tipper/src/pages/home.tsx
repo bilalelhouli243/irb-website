@@ -85,7 +85,7 @@ function Header() {
 
 const heroPhotos = [
   {
-    src: "images/irb-tippers-hero.jpg",
+    src: "images/irb-tippers-hero.webp",
     description: "IRB Tippers compact loader loading a tandem tipper beside an excavator",
   },
   {
@@ -96,26 +96,50 @@ const heroPhotos = [
 
 function Hero() {
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+  const [photosReady, setPhotosReady] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let cancelled = false;
+    const photoLoads = heroPhotos.map((photo) => {
+      const image = new Image();
+      image.src = assetUrl(photo.src);
+      return image.decode();
+    });
+
+    void Promise.all(photoLoads)
+      .then(() => {
+        if (!cancelled) setPhotosReady(true);
+      })
+      .catch((error: unknown) => {
+        console.error("Could not preload homepage hero photos.", error);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!photosReady || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const intervalId = window.setInterval(() => {
       setActivePhotoIndex((currentIndex) => (currentIndex + 1) % heroPhotos.length);
-    }, 7000);
+    }, 9000);
 
     return () => window.clearInterval(intervalId);
-  }, []);
+  }, [photosReady]);
 
   return (
     <section className="hero" id="home">
       {heroPhotos.map((photo, index) => (
-        <div
+        <img
           key={photo.src}
           className={`hero-photo${index === activePhotoIndex ? " hero-photo-active" : ""}`}
-          style={{ backgroundImage: `url("${assetUrl(photo.src)}")` }}
-          role={index === activePhotoIndex ? "img" : undefined}
-          aria-label={index === activePhotoIndex ? photo.description : undefined}
+          src={assetUrl(photo.src)}
+          alt={photo.description}
+          loading="eager"
+          decoding="async"
+          draggable={false}
           aria-hidden={index !== activePhotoIndex}
           data-testid={`img-hero-photo-${index}`}
         />
