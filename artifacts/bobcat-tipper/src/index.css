@@ -54,7 +54,8 @@ button { cursor: pointer; }
 .menu-toggle,.mobile-nav { display: none; }
 
 .hero { position: relative; min-height: 740px; min-height: min(850px, 100svh); overflow: hidden; display: flex; align-items: flex-end; background: var(--irb-blue-deep); color: var(--irb-white); }
-.hero-photo { position: absolute; inset: 0; background-color: var(--irb-blue-deep); background-size: cover; background-position: center 56%; opacity: .73; }
+.hero-photo { position: absolute; inset: 0; background-color: var(--irb-blue-deep); background-size: cover; background-position: center 56%; opacity: 0; transition: opacity 1.3s ease-in-out; }
+.hero-photo-active { opacity: .73; }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(12 11 10 / 88%) 0%, rgb(21 18 16 / 66%) 49%, rgb(18 16 15 / 17%) 100%), linear-gradient(0deg, rgb(12 11 10 / 35%), transparent 56%); }
 .hero-inner { position: relative; z-index: 1; width: min(100%, 1440px); margin: 0 auto; padding: 170px 10.3% 114px; }
 .eyebrow { margin: 0; color: #c64b00; font: 700 10px 'DM Sans', sans-serif; letter-spacing: .17em; line-height: 1.5; text-transform: uppercase; }

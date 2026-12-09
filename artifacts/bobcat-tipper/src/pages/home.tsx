@@ -83,10 +83,43 @@ function Header() {
   );
 }
 
+const heroPhotos = [
+  {
+    src: "images/irb-tippers-hero.jpg",
+    description: "IRB Tippers compact loader loading a tandem tipper beside an excavator",
+  },
+  {
+    src: "images/irb-tippers-site-prep.webp",
+    description: "IRB Tippers machinery installing a large drainage pipe on site",
+  },
+];
+
 function Hero() {
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const intervalId = window.setInterval(() => {
+      setActivePhotoIndex((currentIndex) => (currentIndex + 1) % heroPhotos.length);
+    }, 7000);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
+
   return (
     <section className="hero" id="home">
-      <div className="hero-photo" style={{ backgroundImage: `url("${assetUrl("images/irb-tippers-hero.jpg")}")` }} role="img" aria-label="IRB Tippers compact loader loading a tandem tipper beside an excavator" />
+      {heroPhotos.map((photo, index) => (
+        <div
+          key={photo.src}
+          className={`hero-photo${index === activePhotoIndex ? " hero-photo-active" : ""}`}
+          style={{ backgroundImage: `url("${assetUrl(photo.src)}")` }}
+          role={index === activePhotoIndex ? "img" : undefined}
+          aria-label={index === activePhotoIndex ? photo.description : undefined}
+          aria-hidden={index !== activePhotoIndex}
+          data-testid={`img-hero-photo-${index}`}
+        />
+      ))}
       <div className="hero-shade" />
       <div className="hero-inner">
         <p className="eyebrow hero-eyebrow"><span /> Australian operator-provided services</p>
