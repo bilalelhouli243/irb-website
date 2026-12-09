@@ -95,17 +95,26 @@ const heroPhotos = [
 ];
 
 function Hero() {
-  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
-  const [isPhotoFading, setIsPhotoFading] = useState(false);
   const [photosReady, setPhotosReady] = useState(false);
-  const nextPhotoIndex = (activePhotoIndex + 1) % heroPhotos.length;
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     let cancelled = false;
     const photoLoads = heroPhotos.map((photo) => {
       const image = new Image();
       image.src = assetUrl(photo.src);
-      return image.decode();
+      return image.decode().catch(
+        () =>
+          new Promise<void>((resolve, reject) => {
+            if (image.complete && image.naturalWidth > 0) {
+              resolve();
+              return;
+            }
+            image.onload = () => resolve();
+            image.onerror = () => reject(new Error(`Failed to load ${photo.src}`));
+          }),
+      );
     });
 
     void Promise.all(photoLoads)
@@ -121,41 +130,25 @@ function Hero() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!photosReady || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const timeoutId = window.setTimeout(() => setIsPhotoFading(true), 9000);
-
-    return () => window.clearTimeout(timeoutId);
-  }, [photosReady]);
-
   return (
     <section className="hero" id="home">
       <div className="hero-photo-stack" aria-hidden="true">
         <img
-          key={`base-${activePhotoIndex}`}
           className="hero-photo hero-photo-base"
-          src={assetUrl(heroPhotos[activePhotoIndex].src)}
-          alt=""
+          src={assetUrl(heroPhotos[0].src)}
+          alt={heroPhotos[0].description}
           loading="eager"
-          decoding="async"
+          fetchPriority="high"
           draggable={false}
-          data-testid="img-hero-photo-base"
+          data-testid="img-hero-photo-0"
         />
         <img
-          key={`overlay-${activePhotoIndex}`}
-          className={`hero-photo hero-photo-overlay${isPhotoFading ? " hero-photo-overlay-visible" : ""}`}
-          src={assetUrl(heroPhotos[nextPhotoIndex].src)}
+          className={`hero-photo hero-photo-overlay${photosReady ? " hero-photo-rotating" : ""}`}
+          src={assetUrl(heroPhotos[1].src)}
           alt=""
           loading="eager"
-          decoding="async"
           draggable={false}
-          onTransitionEnd={(event) => {
-            if (event.propertyName !== "opacity" || !isPhotoFading) return;
-            setActivePhotoIndex(nextPhotoIndex);
-            setIsPhotoFading(false);
-          }}
-          data-testid="img-hero-photo-next"
+          data-testid="img-hero-photo-1"
         />
       </div>
       <div className="hero-shade" />
