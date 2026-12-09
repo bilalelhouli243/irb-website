@@ -96,7 +96,9 @@ const heroPhotos = [
 
 function Hero() {
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+  const [isPhotoFading, setIsPhotoFading] = useState(false);
   const [photosReady, setPhotosReady] = useState(false);
+  const nextPhotoIndex = (activePhotoIndex + 1) % heroPhotos.length;
 
   useEffect(() => {
     let cancelled = false;
@@ -122,28 +124,40 @@ function Hero() {
   useEffect(() => {
     if (!photosReady || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const intervalId = window.setInterval(() => {
-      setActivePhotoIndex((currentIndex) => (currentIndex + 1) % heroPhotos.length);
-    }, 9000);
+    const timeoutId = window.setTimeout(() => setIsPhotoFading(true), 9000);
 
-    return () => window.clearInterval(intervalId);
+    return () => window.clearTimeout(timeoutId);
   }, [photosReady]);
 
   return (
     <section className="hero" id="home">
-      {heroPhotos.map((photo, index) => (
+      <div className="hero-photo-stack" aria-hidden="true">
         <img
-          key={photo.src}
-          className={`hero-photo${index === activePhotoIndex ? " hero-photo-active" : ""}`}
-          src={assetUrl(photo.src)}
-          alt={photo.description}
+          key={`base-${activePhotoIndex}`}
+          className="hero-photo hero-photo-base"
+          src={assetUrl(heroPhotos[activePhotoIndex].src)}
+          alt=""
           loading="eager"
           decoding="async"
           draggable={false}
-          aria-hidden={index !== activePhotoIndex}
-          data-testid={`img-hero-photo-${index}`}
+          data-testid="img-hero-photo-base"
         />
-      ))}
+        <img
+          key={`overlay-${activePhotoIndex}`}
+          className={`hero-photo hero-photo-overlay${isPhotoFading ? " hero-photo-overlay-visible" : ""}`}
+          src={assetUrl(heroPhotos[nextPhotoIndex].src)}
+          alt=""
+          loading="eager"
+          decoding="async"
+          draggable={false}
+          onTransitionEnd={(event) => {
+            if (event.propertyName !== "opacity" || !isPhotoFading) return;
+            setActivePhotoIndex(nextPhotoIndex);
+            setIsPhotoFading(false);
+          }}
+          data-testid="img-hero-photo-next"
+        />
+      </div>
       <div className="hero-shade" />
       <div className="hero-inner">
         <p className="eyebrow hero-eyebrow"><span /> Australian operator-provided services</p>
