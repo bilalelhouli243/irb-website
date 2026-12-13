@@ -156,7 +156,7 @@ function Hero() {
         <p className="eyebrow hero-eyebrow"><span /> Australian operator-provided services</p>
         <h1>IRB TIPPERS –<br /><em>Professional</em><br />excavation &amp;<br />earthmoving</h1>
         <div className="hero-bottom">
-          <p>Posi-Track, Bobcat, 1.7T excavator and tandem tipper services, carried out by a professional machine operator with 15+ years of experience.</p>
+          <p>Posi-Track, Bobcat and tandem tipper services, plus excavators from 1.7T to 30T+. Every job is handled by an experienced operator with 15+ years in the industry.</p>
           <div className="hero-actions">
             <ContactAction className="button button-yellow">Contact us <ArrowRight size={18} /></ContactAction>
           </div>
