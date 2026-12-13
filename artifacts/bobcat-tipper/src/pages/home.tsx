@@ -48,8 +48,8 @@ const services = [
     description: "Professional operator with 15+ years of experience providing transport and removal for soil, dirt, gravel, rubble and other general materials, including spoil cart-away and site deliveries.",
   },
   {
-    title: "1.7T excavator\nservice with operator",
-    description: "Professional operator with 15+ years of experience for trenching, digging and other light excavation jobs. Share the job details and site access so we can discuss whether the 1.7T excavator is suitable.",
+    title: "Excavators – 1.7T to 30T+\nwith experienced operators",
+    description: "IRB TIPPERS provides access to a comprehensive range of excavators from 1.7T to 30T+, supplied with experienced operators backed by over 15 years of industry experience. From residential trenching and tight-access excavation to large-scale bulk earthworks and civil construction, we can provide the right machinery and expertise to suit your project.",
   },
 ];
 
