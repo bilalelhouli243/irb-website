@@ -214,7 +214,7 @@ function About() {
       <div className="about-copy">
         <p className="eyebrow">A straightforward approach</p>
         <h2>Clear answers.<br /><span>Solid work.</span></h2>
-        <p>IRB TIPPERS provides Posi-Track, Bobcat smudge bar, 1.7T excavator, tandem tipper and site preparation services for residential, commercial and construction projects. The services are carried out by a professional machine operator with 15+ years of experience.</p>
+        <p>IRB TIPPERS provides Posi-Track, Bobcat smudge bar, excavators from 1.7T to 30T+, tandem tipper and site preparation services for residential, commercial and construction projects. The services are carried out by a professional machine operator with 15+ years of experience.</p>
         <p>We focus on reliable service, clear communication and quality workmanship, with the aim of leaving customers satisfied with the work.</p>
         <p>Tell us what needs doing, where the job is and what access is like. We’ll talk through the work and the equipment that may suit.</p>
         <ContactAction className="text-link">Contact us <ArrowRight size={17} /></ContactAction>
